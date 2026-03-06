@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!--#region STRUCTURE HTML-->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -17,7 +18,10 @@ input{padding:10px; width:100%; margin-bottom:10px;}
 .card:hover{background:#eee;}
 </style>
 </head>
+<!--#endregion STRUCTURE HTML-->
 <body>
+
+<!--#region GENERAL HTML-->
 
 <!-- WELCOME SCREEN-->
 <div id="welcome_Screen" class="screen active">
@@ -40,6 +44,9 @@ input{padding:10px; width:100%; margin-bottom:10px;}
     <p>Lions guard the entrance.</p>
   </div>
 </div>
+
+<!--#endregion GENERAL HTML-->
+<!--#region HSP HTML-->
 
 <!-- HSP INTRO SCREEN -->
 <div id="HSP_intro_Screen" class="screen">
@@ -260,17 +267,19 @@ input{padding:10px; width:100%; margin-bottom:10px;}
   <p>yes bågtext + rabatter.</p>
   <button onclick="HSP_winning_Screen_Continue()">Continue</button>
 </div>
-
+<!--#endregion HSP HTML-->
 <script>
 let playerId = null;
+
+//#region GENERAL JS
 
 //Move to another screen on the website 
 function go(id){
   document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
   document.getElementById(id).classList.add("active");
 }
-
-//Sends playerId and step to server (step should be initiated and incrementet serverside, not frontend, fix in the future)
+ 
+//Sends playerId to server to make step incremented there
 function updateStep(callback){
   fetch("http://localhost:3000/update-step",{
     method:"POST",
@@ -279,6 +288,40 @@ function updateStep(callback){
   }).then(()=>callback()).catch(()=>callback());
 }
 
+// Resume puzzle with code
+function resumePuzzle(){
+  let step = 0;
+  const code = document.getElementById("resume-code").value.trim();
+  if(!code) return;
+
+  fetch("http://localhost:3000/resume",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({playerId:code})
+  }).then(res=>res.json()).then(data=>{
+    if(!data.success) return alert("Invalid code");
+
+    playerId = code;
+    step = data.step;
+
+    if(step===0) go("HSP_intro_Screen");
+    else if(step===1) go("HSP_xyzPuzzle_Screen");
+    else if(step===2) go("HSP_honfoglalas_Screen");
+    else if(step===3) go("HSP_findStone_Screen");
+    else if(step===4) go("HSP_mapPuzzle_Screen");
+    else if(step===5) go("HSP_matthiasGreet_Screen");
+    else if(step===6) go("HSP_matthiasHistory_Screen");
+    else if(step===7) go("HSP_matthiasShadowRiddle_Screen");
+    else if(step===8) go("HSP_szentIstvanHistory_Screen");
+    else if(step===9) go("HSP_szentIstvanRiddle_Screen");
+    else if(step===10) go("HSP_depthOfWellRiddle_Screen");
+    else if(step===11) go("HSP_cenotaphGloriette_Screen");
+    else if(step===12) go("HSP_copperPictureRiddle_Screen");
+    else if(step===13) go("HSP_arpadHistory_Screen");
+    else if(step===14) go("HSP_finalRiddleScreen");
+    else if(step>=15) go("HSP_winning_Screen");
+  });
+}
 // HSP Start puzzle
 function startHeroesSquarePuzzle(){
   fetch("http://localhost:3000/start-puzzle",{
@@ -291,6 +334,8 @@ function startHeroesSquarePuzzle(){
     alert(`Your secret code: ${playerId}`);
   });
 }
+//#endregion GENERAL JS
+//#region HSP JS
 
 // HSP Intro Screen → XYZ puzzle Screen
 function HSP_intro_Screen_Continue(){
@@ -448,41 +493,8 @@ function HSP_depthOfWellRiddle_Screen_showHint(){ go("HSP_depthOfWellRiddle_hint
 function HSP_copperPictureRiddle_Screen_showHint(){ go("HSP_copperPictureRiddle_hintScreen")}
 function HSP_finalRiddle_Screen_showHint(){ go("HSP_finalRiddle_hintScreen")}
 
-// Resume puzzle with code
-function resumePuzzle(){
-  let step = 0;
-  const code = document.getElementById("resume-code").value.trim();
-  if(!code) return;
+//#endregion HSP JS
 
-  fetch("http://localhost:3000/resume",{
-    method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({playerId:code})
-  }).then(res=>res.json()).then(data=>{
-    if(!data.success) return alert("Invalid code");
-
-    playerId = code;
-    step = data.step;
-
-    //make safer by having a equal or more than on the last elseif
-    if(step===0) go("HSP_intro_Screen");
-    else if(step===1) go("HSP_xyzPuzzle_Screen");
-    else if(step===2) go("HSP_honfoglalas_Screen");
-    else if(step===3) go("HSP_findStone_Screen");
-    else if(step===4) go("HSP_mapPuzzle_Screen");
-    else if(step===5) go("HSP_matthiasGreet_Screen");
-    else if(step===6) go("HSP_matthiasHistory_Screen");
-    else if(step===7) go("HSP_matthiasShadowRiddle_Screen");
-    else if(step===8) go("HSP_szentIstvanHistory_Screen");
-    else if(step===9) go("HSP_szentIstvanRiddle_Screen");
-    else if(step===10) go("HSP_depthOfWellRiddle_Screen");
-    else if(step===11) go("HSP_cenotaphGloriette_Screen");
-    else if(step===12) go("HSP_copperPictureRiddle_Screen");
-    else if(step===13) go("HSP_arpadHistory_Screen");
-    else if(step===14) go("HSP_finalRiddleScreen");
-    else if(step>=15) go("HSP_winning_Screen");
-  });
-}
 </script>
 </body>
 </html>

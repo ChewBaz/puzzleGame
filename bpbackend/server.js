@@ -1,3 +1,4 @@
+//#region BACKBONE JS
 const express = require("express");
 const cors = require("cors");
 const app = express();
@@ -5,10 +6,11 @@ const PORT = 3000;
 
 app.use(cors());
 app.use(express.json());
+//#endregion BACKBONE JS
 
 // In-memory player storage
 const players = {};
-
+//#region GENERAL JS
 function generatePlayerId() {
   return Math.floor(100000 + Math.random()*900000).toString();
 }
@@ -54,12 +56,12 @@ app.post("/update-step",(req,res)=>{
     return res.status(400).json({ success:false });
   }
 
-  
   players[playerId].step = players[playerId].step + 1;
   console.log(`[UPDATE] player=${playerId}, newStep=${players[playerId].step}`);
   res.json({ success:true });
 });
-
+//#endregion GENERAL JS
+//#region HSP JS
 // -------------------- Text Input Validation --------------------
 
 // Heroes’ Square puzzle (X,Y,Z)
@@ -220,5 +222,6 @@ app.post("/finalRiddle-input",(req,res)=>{
 
   res.json({ correct });
 });
+//#endregion HSP JS
 
 app.listen(PORT, ()=>console.log(`Backend running on http://localhost:${PORT}`));
