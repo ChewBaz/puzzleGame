@@ -263,7 +263,6 @@ input{padding:10px; width:100%; margin-bottom:10px;}
 
 <script>
 let playerId = null;
-let step = 0;
 
 //Move to another screen on the website 
 function go(id){
@@ -276,7 +275,7 @@ function updateStep(callback){
   fetch("http://localhost:3000/update-step",{
     method:"POST",
     headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({ playerId, step })
+    body:JSON.stringify({ playerId })
   }).then(()=>callback()).catch(()=>callback());
 }
 
@@ -288,7 +287,6 @@ function startHeroesSquarePuzzle(){
     body:JSON.stringify({ puzzleId:0 })
   }).then(res=>res.json()).then(data=>{
     playerId = data.playerId;
-    step = data.step; // 0
     go("HSP_intro_Screen");
     alert(`Your secret code: ${playerId}`);
   });
@@ -296,7 +294,6 @@ function startHeroesSquarePuzzle(){
 
 // HSP Intro Screen → XYZ puzzle Screen
 function HSP_intro_Screen_Continue(){
-  step = 1;
   updateStep(()=>go("HSP_xyzPuzzle_Screen"));
 }
 
@@ -312,7 +309,6 @@ function HSP_xyzPuzzle_Screen_submitAnswer(){
     body:JSON.stringify({ playerId, X,Y,Z })
   }).then(res=>res.json()).then(data=>{
     if(data.correct){
-      step = 2;
       updateStep(()=>go("HSP_honfoglalas_Screen"));
     } else alert("Incorrect. Check your X,Y,Z.");
   });
@@ -320,19 +316,16 @@ function HSP_xyzPuzzle_Screen_submitAnswer(){
 
 // HSP Honfoglalas Screen → The one eyed watcher Screen
 function HSP_honfoglalas_Screen_Continue(){
-  step = 3;
   updateStep(()=>go("HSP_findStone_Screen"));
 }
 
 // HSP The one eyed watcher Screen → MAP DIRECTIONS SCREEN
 function HSP_findStone_Screen_Continue(){
-  step = 4;
   updateStep(()=>go("HSP_mapPuzzle_Screen"));
 }
 
 // HSP MAP DIRECTIONS Screen → Matthias says hello Screen
 function HSP_mapPuzzle_Screen_Continue(){
-  step = 5;
   updateStep(()=>go("HSP_matthiasGreet_Screen"));
 }
 
@@ -345,7 +338,6 @@ function HSP_matthiasGreet_Screen_submitAnswer(){
     body:JSON.stringify({ playerId, answer })
   }).then(res=>res.json()).then(data=>{
     if(data.correct){
-      step = 6;
       updateStep(()=>go("HSP_matthiasHistory_Screen"));
     } else alert("Incorrect.");
   });
@@ -359,7 +351,6 @@ function HSP_matthiasShadowRiddle_Screen_submitAnswer(){
     body:JSON.stringify({ playerId, answer })
   }).then(res=>res.json()).then(data=>{
     if(data.correct){
-      step = 8;
       updateStep(()=>go("HSP_szentIstvanHistory_Screen"));
     } else alert("Incorrect.");
   });
@@ -367,7 +358,6 @@ function HSP_matthiasShadowRiddle_Screen_submitAnswer(){
 
 // HSP Upon pressing continue
 function HSP_matthiasHistory_Screen_Continue(){
-  step = 7;
   updateStep(()=>go("HSP_matthiasShadowRiddle_Screen"));
 }
 
@@ -379,7 +369,6 @@ function HSP_szentIstvanHistory_Screen_submitAnswer(){
     body:JSON.stringify({ playerId, answer })
   }).then(res=>res.json()).then(data=>{
     if(data.correct){
-      step = 9;
       updateStep(()=>go("HSP_szentIstvanRiddle_Screen"));
     } else alert("Incorrect.");
   });
@@ -393,7 +382,6 @@ function HSP_szentIstvanRiddle_Screen_submitAnswer(){
     body:JSON.stringify({ playerId, answer })
   }).then(res=>res.json()).then(data=>{
     if(data.correct){
-      step = 10;
       updateStep(()=>go("HSP_depthOfWellRiddle_Screen"));
     } else alert("Incorrect.");
   });
@@ -407,14 +395,12 @@ function HSP_depthOfWellRiddle_Screen_submitAnswer(){
     body:JSON.stringify({ playerId, answer })
   }).then(res=>res.json()).then(data=>{
     if(data.correct){
-      step = 11;
       updateStep(()=>go("HSP_cenotaphGloriette_Screen"));
     } else alert("Incorrect.");
   });
 }
 
 function HSP_cenotaphGloriette_Screen_Continue(){
-  step = 12;
   updateStep(()=>go("HSP_copperPictureRiddle_Screen"));
 }
 
@@ -426,14 +412,12 @@ function HSP_copperPictureRiddle_Screen_submitAnswer(){
     body:JSON.stringify({ playerId, answer })
   }).then(res=>res.json()).then(data=>{
     if(data.correct){
-      step = 13;
       updateStep(()=>go("HSP_arpadHistory_Screen"));
     } else alert("Incorrect.");
   });
 }
 
 function HSP_arpadHistory_Screen_Continue(){
-  step = 14;
   updateStep(()=>go("HSP_finalRiddle_Screen"));
 }
 
@@ -445,15 +429,12 @@ function HSP_finalRiddle_Screen_submitAnswer(){
     body:JSON.stringify({ playerId, answer })
   }).then(res=>res.json()).then(data=>{
     if(data.correct){
-      step = 15;
       updateStep(()=>go("HSP_winning_Screen"));
     } else alert("Incorrect.");
   });
 }
 
 function HSP_winning_Screen_Continue(){
-  //step = 16; Not needed (no 16th skärm)
-  //updateStep(()=>
   go("welcome_Screen");
 }
 
@@ -469,6 +450,7 @@ function HSP_finalRiddle_Screen_showHint(){ go("HSP_finalRiddle_hintScreen")}
 
 // Resume puzzle with code
 function resumePuzzle(){
+  let step = 0;
   const code = document.getElementById("resume-code").value.trim();
   if(!code) return;
 

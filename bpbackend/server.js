@@ -48,14 +48,15 @@ app.post("/resume",(req,res)=>{
 
 // Update step
 app.post("/update-step",(req,res)=>{
-  const { playerId, step } = req.body;
+  const { playerId } = req.body;
   if(!playerId || !players[playerId]){
     console.log(`[UPDATE FAIL] player=${playerId}`);
     return res.status(400).json({ success:false });
   }
 
-  players[playerId].step = step;
-  console.log(`[UPDATE] player=${playerId}, newStep=${step}`);
+  
+  players[playerId].step = players[playerId].step + 1;
+  console.log(`[UPDATE] player=${playerId}, newStep=${players[playerId].step}`);
   res.json({ success:true });
 });
 
