@@ -7,7 +7,19 @@ const PORT = 3000;
 app.use(cors());
 app.use(express.json());
 //#endregion BACKBONE JS
+//#region DB INIT JS
+const sqlite3 = require("sqlite3").verbose();
+const db = new sqlite3.Database("./players.db");
 
+db.run(`
+  CREATE TABLE IF NOT EXISTS players (
+    playerId TEXT PRIMARY KEY,
+    step INTEGER,
+    timestamp INTEGER,
+    country TEXT
+  )
+`);
+//#endregion DB INIT JS
 // In-memory player storage
 const players = {};
 //#region GENERAL JS
