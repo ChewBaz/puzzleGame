@@ -39,6 +39,7 @@ input{padding:10px; width:100%; margin-bottom:10px;}
 <!-- MYSTERY LIST SCREEN-->
 <div id="mysteries_Screen" class="screen">
   <h2>The Unfinished Mysteries</h2>
+
   <div class="card" onclick="startHeroesSquarePuzzle()">
     <h3>Heroes’ Square</h3>
     <p>Lions guard the entrance.</p>
@@ -275,6 +276,7 @@ let playerId = null;
 
 //Move to another screen on the website 
 function go(id){
+  console.log("Switching screen to:", id);
   document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
   document.getElementById(id).classList.add("active");
 }
@@ -329,6 +331,7 @@ function startHeroesSquarePuzzle(){
     headers:{"Content-Type":"application/json"},
     body:JSON.stringify({ puzzleId:0 })
   }).then(res=>res.json()).then(data=>{
+    console.error("playerId received from server!", data);
     playerId = data.playerId;
     go("HSP_intro_Screen");
     alert(`Your secret code: ${playerId}`);
