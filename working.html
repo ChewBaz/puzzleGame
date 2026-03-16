@@ -335,7 +335,7 @@ function resumePuzzle(){
     else if(step===11) go("HSP_cenotaphGloriette_Screen");
     else if(step===12) go("HSP_copperPictureRiddle_Screen");
     else if(step===13) go("HSP_arpadHistory_Screen");
-    else if(step===14) go("HSP_finalRiddleScreen");
+    else if(step===14) go("HSP_finalRiddle_Screen");
     else if(step>=15) go("HSP_winning_Screen");
   });
 }
@@ -481,7 +481,7 @@ function HSP_copperPictureRiddle_Screen_submitAnswer(){
 }
 
 function HSP_arpadHistory_Screen_Continue(){
-  updateStep(13, ()=>go("HSP_finalRiddle_Screen"));
+  updateStep(14, ()=>go("HSP_finalRiddle_Screen"));
 }
 
 function HSP_finalRiddle_Screen_submitAnswer(){
@@ -492,7 +492,7 @@ function HSP_finalRiddle_Screen_submitAnswer(){
     body:JSON.stringify({ playerId, answer })
   }).then(res=>res.json()).then(data=>{
     if(data.correct){
-      updateStep(14, ()=>go("HSP_winning_Screen"));
+      updateStep(15, ()=>go("HSP_winning_Screen"));
     } else alert("Incorrect.");
   });
 }
