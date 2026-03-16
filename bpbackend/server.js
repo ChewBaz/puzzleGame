@@ -1,6 +1,7 @@
 //#region BACKBONE JS
 const express = require("express");
 const cors = require("cors");
+const { ERROR } = require("sqlite3");
 const app = express();
 const PORT = 3000;
 
@@ -23,6 +24,64 @@ db.run(`
 
 //#region GENERAL JS
 
+// Better logging functionality
+const colors = {
+  green: "\x1b[32m",
+  yellow: "\x1b[33m",
+  red: "\x1b[31m",
+  cyan: "\x1b[36m",
+  gray: "\x1b[90m",
+  white: "\x1b[37m", 
+  reset: "\x1b[0m",
+  magenta: "\x1b[35m"
+};
+function log(sysOrGame, type, paint, playerNr, message, ...args) {
+
+  let color = colors.white;
+  const time = new Date().toLocaleTimeString('en-GB', { hour12: false });
+
+  if (sysOrGame === "SYSTEM"){
+    const tagMain = "[SYSTEM]".padEnd(8);
+    const tagSub = `[${type}]`.padEnd(20);
+
+
+    if (paint === "green") color = colors.green;
+    if (paint === "white") color = colors.white;
+    if (paint === "yellow") color = colors.yellow;
+    if (paint === "red") color = colors.red;
+    if (paint === "gray") color = colors.gray;
+    if (paint === "magenta") color = colors.magenta;
+    if (paint === "cyan") color = colors.cyan;
+
+    console.log(
+      color + `${time} ${tagMain}${tagSub}` + message,
+      ...args,
+      colors.reset
+    );
+
+  } else if(sysOrGame === "GAME"){
+      const tagMain = "[GAME]".padEnd(8);
+      const tagSub = `[${type}]`.padEnd(20);
+      const player = `player=${playerNr}`.padEnd(16);
+
+
+      if (paint === "green") color = colors.green;
+      if (paint === "white") color = colors.white;
+      if (paint === "yellow") color = colors.yellow;
+      if (paint === "red") color = colors.red;
+      if (paint === "gray") color = colors.gray;
+      if (paint === "cyan") color = colors.cyan;
+
+      console.log(
+        color + `${time} ${tagMain}${tagSub}${player}` + message,
+        ...args,
+        colors.reset
+      );
+  }
+  
+
+}
+
 // -------------------- CLEANUP OLD PLAYERS --------------------
 
 // Function to remove players whose timestamp is older than 30 days
@@ -31,7 +90,7 @@ function removeOldPlayersFromDB() {
   const THIRTY_DAYS_IN_SECONDS = 30 * 24 * 60 * 60;
   const cutoff = Math.floor(Date.now() / 1000) - THIRTY_DAYS_IN_SECONDS;
 
-  console.log(`[CLEANUP] Checking for players older than ${cutoff} (30 days ago)`);
+  log("SYSTEM", "CLEANUP", "magenta", 0,`Checking for players older than ${cutoff} (30 days ago)`);
 
   // First, get all players older than cutoff to log them
   db.all(
@@ -39,16 +98,17 @@ function removeOldPlayersFromDB() {
     [cutoff],
     (err, rows) => {
       if (err) {
-        console.log(`[CLEANUP FAIL] DB select error: ${err.message}`);
+        log("SYSTEM", "CLEANUP", "red", 0,`DB select error: ${err.message}`);
         return;
       }
 
       if (rows.length === 0) {
-        console.log(`[CLEANUP] No old players to remove`);
+
+        log("SYSTEM", "CLEANUP", "magenta", 0,`No old players to remove`);
       } else {
-        console.log(`[CLEANUP] Found ${rows.length} old players:`);
+        log("SYSTEM", "CLEANUP", "magenta", 0,`Found ${rows.length} old players:`);
         rows.forEach(row => {
-          console.log(`  - playerId=${row.playerId}, timestamp=${row.timestamp}`);
+          log("SYSTEM", "CLEANUP", "magenta", 0,`  - playerId=${row.playerId}, timestamp=${row.timestamp}`);
         });
 
         // Now remove them from the database
@@ -57,10 +117,10 @@ function removeOldPlayersFromDB() {
           [cutoff],
           function(err) {
             if (err) {
-              console.log(`[CLEANUP FAIL] DB delete error: ${err.message}`);
+              log("SYSTEM", "CLEANUP", "red", 0,`DB delete error: ${err.message}`);
               return;
             }
-            console.log(`[CLEANUP] Successfully removed ${this.changes} old players`);
+            log("SYSTEM", "CLEANUP", "magenta", 0,`Successfully removed ${this.changes} old players`);            
           }
         );
       }
@@ -89,11 +149,12 @@ app.post("/start-puzzle", (req, res) => {
     [playerId, 0, timestamp, null],
     (err) => {
       if (err) {
-        console.log(`[START FAIL] player=${playerId} error=${err.message}`);
+        log("GAME", "START", "red", playerId,`error=${err.message}`);
         return res.status(500).json({ error: "Failed to start puzzle" });
       }
 
-      console.log(`[START] player=${playerId}, step=0, timestamp=${timestamp}`);
+
+      log("GAME", "START", "cyan", playerId, `step=0, timestamp=${timestamp}`);
       // Send only playerId to frontend
       res.json({ playerId });
     }
@@ -106,7 +167,7 @@ app.post("/resume", (req, res) => {
 
   // Check that playerId was provided
   if (!playerId) {
-    console.log(`[RESUME FAIL] Missing playerId in request`);
+    log("GAME", "RESUME", "red", 0, `Missing playerId in request`);
     return res.status(400).json({ success: false, message: "playerId missing" });
   }
 
@@ -116,18 +177,18 @@ app.post("/resume", (req, res) => {
     [playerId],
     (err, row) => {
       if (err) {
-        console.log(`[RESUME FAIL] DB error for player=${playerId}: ${err.message}`);
+        log("GAME", "RESUME", "red", playerId, `DB error: ${err.message}`);
         return res.status(500).json({ success: false, message: "Database error" });
       }
 
       // If no player found
       if (!row) {
-        console.log(`[RESUME FAIL] player=${playerId} not found in DB`);
+        log("GAME", "RESUME", "red", playerId, `Player not found in DB`);
         return res.status(404).json({ success: false, message: "player not found" });
       }
 
       // Success: return step
-      console.log(`[RESUME] player=${playerId}, step=${row.step}`);
+      log("GAME", "RESUME", "cyan", playerId, `stepDB=${row.step}`);
       res.json({ success: true, step: row.step });
     }
   );
@@ -139,11 +200,9 @@ app.post("/update-step", (req, res) => {
 
   // Check that playerId was provided
   if (!playerId) {
-    console.log(`[UPDATE FAIL] Missing playerId in request`);
+    log("GAME", "UPDATE STEP", "red", playerId, `Missing playerId in request`);
     return res.status(400).json({ success: false, message: "playerId missing" });
   }
-
-
 
   // First get the current step
   db.get(
@@ -151,12 +210,12 @@ app.post("/update-step", (req, res) => {
     [playerId],
     (err, row) => {
       if (err) {
-        console.log(`[UPDATE FAIL] player=${playerId} DB select error: ${err.message}`);
+        log("GAME", "UPDATE STEP", "red", playerId, `DB select error: ${err.message}`);
         return res.status(500).json({ success: false, message: "Database error" });
       }
 
       if (!row) {
-        console.log(`[UPDATE FAIL] player=${playerId} not found in DB`);
+        log("GAME", "UPDATE STEP", "red", playerId, `Player not found in DB`);
         return res.status(404).json({ success: false, message: "player not found" });
       }
 
@@ -164,7 +223,7 @@ app.post("/update-step", (req, res) => {
 
       // If screenStep is not bigger, skip update
       if (screenStep <= currentStep) {
-        console.log(`[SKIP] player=${playerId}, screenStep=${screenStep}, currentStep=${currentStep}`);
+        log("GAME", "STEP UPDATE SKIP", "cyan", playerId, `screenStep=${screenStep}, stepDB=${currentStep}`);
         return res.json({ success: true, skipped: true });
       }
 
@@ -174,11 +233,11 @@ app.post("/update-step", (req, res) => {
         [screenStep, playerId],
         function (err) {
           if (err) {
-            console.log(`[UPDATE FAIL] player=${playerId} DB error: ${err.message}`);
+            log("GAME", "UPDATE STEP", "red", playerId, `DB error: ${err.message}`);
             return res.status(500).json({ success: false, message: "Database error" });
           }
 
-          console.log(`[UPDATE] player=${playerId}, newStep=${screenStep}`);
+          log("GAME", "UPDATE STEP", "cyan", playerId, `stepDB=${screenStep}`);
           res.json({ success: true });
         }
       );
@@ -204,20 +263,20 @@ app.post("/xyz-answer", (req, res) => {
     [playerId],
     (err, row) => {
       if (err) {
-        console.log(`[XYZ PUZZLE FAIL] DB error for player=${playerId}: ${err.message}`);
+        log("GAME", "XYZ PUZZLE", "red", playerId,`DB error: ${err.message}`);
         return res.status(500).json({ correct: false });
       }
 
       if (!row) {
         // Player does not exist
-        console.log(`[XYZ PUZZLE FAIL] Player doesnot exist ${playerId}`);
+        log("GAME", "XYZ PUZZLE", "red", playerId,`Player does not exist`);
         return res.status(400).json({ correct: false });
       }
 
       // Check puzzle answer
       const correct = X === "7" && Y === "4" && Z === "5";
       if (!correct) {
-        console.log(`[XYZ PUZZLE] Player ${playerId} answered incorrectly: X=${X}, Y=${Y}, Z=${Z}`);
+        log("GAME", "XYZ PUZZLE", "cyan", playerId, `Incorrect answer: X=${X}, Y=${Y}, Z=${Z}`);
       }
 
       // Return result
@@ -236,13 +295,13 @@ app.post("/matthias-answer", (req, res) => {
     [playerId],
     (err, row) => {
       if (err) {
-        console.log(`[MATTHIAS] DB error for player=${playerId}: ${err.message}`);
+        log("GAME", "MATTHIAS", "red", playerId, `DB error: ${err.message}`);
         return res.status(500).json({ correct: false });
       }
 
       if (!row) {
         // Player does not exist
-        console.log(`[MATTHIAS] Player not found in DB: ${playerId}`);
+        log("GAME", "MATTHIAS", "red", playerId, `Player not found in DB`);
         return res.status(400).json({ correct: false });
       }
 
@@ -257,7 +316,7 @@ app.post("/matthias-answer", (req, res) => {
 
       // Log incorrect answers
       if (!correct) {
-        console.log(`[MATTHIAS] Player ${playerId} answered incorrectly: "${answer}"`);
+        log("GAME", "MATTHIAS", "cyan", playerId, `Incorrect answer: "${answer}"`);
       }
 
       // Return result
@@ -276,13 +335,13 @@ app.post("/matthiasShadowRiddle-answer", (req, res) => {
     [playerId],
     (err, row) => {
       if (err) {
-        console.log(`[MathhiasShadowRiddle] DB error for player=${playerId}: ${err.message}`);
+        log("GAME", "MATTSHARIDD", "red", playerId, `DB error: ${err.message}`);
         return res.status(500).json({ correct: false });
       }
 
       if (!row) {
         // Player does not exist
-        console.log(`[MathhiasShadowRiddle] Player not found in DB: ${playerId}`);
+        log("GAME", "MATTSHARIDD", "red", playerId, `Player not found in DB`);
         return res.status(400).json({ correct: false });
       }
 
@@ -299,7 +358,7 @@ app.post("/matthiasShadowRiddle-answer", (req, res) => {
 
       // Log incorrect answers
       if (!correct) {
-        console.log(`[MathhiasShadowRiddle] Player ${playerId} answered incorrectly: "${answer}"`);
+        log("GAME", "MATTSHARIDD", "cyan", playerId, `Incorrect answer: "${answer}"`);
       }
 
       // Return result
@@ -314,21 +373,21 @@ app.post("/country-input", (req, res) => {
 
   // Validate playerId and input
   if (!playerId || typeof answer !== "string") {
-    console.log(`[COUNTRY] Invalid request: playerId=${playerId}, answer=${answer}`);
+    log("GAME", "COUNTRY", "cyan", playerId, `Invalid request: answer="${answer}"}`);
     return res.status(400).json({ correct: false });
   }
 
   // Trim and limit length
   const trimmed = answer.trim();
   if (trimmed.length === 0 || trimmed.length > 30) {
-    console.log(`[COUNTRY] Input too long or empty for player=${playerId}: "${trimmed}"`);
+    log("GAME", "COUNTRY", "cyan", playerId, `Input too long or empty: "${trimmed}"`);
     return res.status(400).json({ correct: false });
   }
 
   // Allow only letters, spaces, and common name characters (accents, hyphens)
   const validNameRegex = /^[a-zA-ZÀ-ÿ\s'-]+$/;
   if (!validNameRegex.test(trimmed)) {
-    console.log(`[COUNTRY] Invalid characters in input for player=${playerId}: "${trimmed}"`);
+    log("GAME", "COUNTRY", "cyan", playerId, `Invalid characters in input: "${trimmed}"`);
     return res.status(400).json({ correct: false });
   }
 
@@ -338,13 +397,13 @@ app.post("/country-input", (req, res) => {
     [playerId],
     (err, row) => {
       if (err) {
-        console.log(`[COUNTRY] DB error for player=${playerId}: ${err.message}`);
+        log("GAME", "COUNTRY", "red", playerId, `DB error: ${err.message}"`);
         return res.status(500).json({ correct: false });
       }
 
       if (!row) {
         // Player does not exist
-        console.log(`[COUNTRY] Player not found in DB: ${playerId}`);
+        log("GAME", "COUNTRY", "red", playerId, `Player not found in DB`);
         return res.status(400).json({ correct: false });
       }
 
@@ -354,11 +413,11 @@ app.post("/country-input", (req, res) => {
         [trimmed, playerId],
         function (err) {
           if (err) {
-            console.log(`[COUNTRY] Failed to update country for player=${playerId}: ${err.message}`);
+            log("GAME", "COUNTRY", "red", playerId, `Failed to update country in DB: ${err.message}`);
             return res.status(500).json({ correct: false });
           }
 
-          console.log(`[COUNTRY] Player ${playerId} Country updated to: "${trimmed}"`);
+          log("GAME", "COUNTRY", "cyan", playerId, `Country updated to: "${trimmed}"`);
           res.json({ correct: true });
         }
       );
@@ -375,13 +434,13 @@ app.post("/brunn-input", (req, res) => {
     [playerId],
     (err, row) => {
       if (err) {
-        console.log(`[SECRET WELL] DB error for player=${playerId}: ${err.message}`);
+        log("GAME", "SECRET WELL", "red", playerId, `DB error: ${err.message}`);
         return res.status(500).json({ correct: false });
       }
 
       if (!row) {
         // Player does not exist
-        console.log(`[SECRET WELL] Player not found in DB: ${playerId}`);
+        log("GAME", "SECRET WELL", "red", playerId, `Player not found in DB`);
         return res.status(400).json({ correct: false });
       }
 
@@ -397,7 +456,7 @@ app.post("/brunn-input", (req, res) => {
 
       // Log incorrect answers
       if (!correct) {
-        console.log(`[SECRET WELL] Player ${playerId} answered incorrectly: "${answer}"`);
+        log("GAME", "SECRET WELL", "cyan", playerId, `Incorrect answer: "${answer}"`);
       }
 
       // Return result
@@ -415,13 +474,13 @@ app.post("/djup-input", (req, res) => {
     [playerId],
     (err, row) => {
       if (err) {
-        console.log(`[DOW Riddle] DB error for player=${playerId}: ${err.message}`);
+        log("GAME", "DOW RIDDLE", "red", playerId, `DB error: ${err.message}`);
         return res.status(500).json({ correct: false });
       }
 
       if (!row) {
         // Player does not exist
-        console.log(`[DOW Riddle] Player not found in DB: ${playerId}`);
+        log("GAME", "DOW RIDDLE", "red", playerId, `Player not found in DB`);
         return res.status(400).json({ correct: false });
       }
 
@@ -432,7 +491,7 @@ app.post("/djup-input", (req, res) => {
 
       // Log incorrect answers
       if (!correct) {
-        console.log(`[DOW Riddle] Player ${playerId} answered incorrectly: "${answer}"`);
+        log("GAME", "DOW RIDDLE", "cyan", playerId, `Incorrect answer: "${answer}"`);
       }
 
       // Return result
@@ -450,13 +509,13 @@ app.post("/copper-input", (req, res) => {
     [playerId],
     (err, row) => {
       if (err) {
-        console.log(`[CopperPic Riddle] DB error for player=${playerId}: ${err.message}`);
+        log("GAME", "COPPERPICRIDD", "red", playerId, `DB error: ${err.message}`);
         return res.status(500).json({ correct: false });
       }
 
       if (!row) {
         // Player does not exist
-        console.log(`[CopperPic Riddle] Player not found in DB: ${playerId}`);
+        log("GAME", "COPPERPICRIDD", "red", playerId, `Player not found in DB:`);
         return res.status(400).json({ correct: false });
       }
 
@@ -467,7 +526,7 @@ app.post("/copper-input", (req, res) => {
 
       // Log incorrect answers
       if (!correct) {
-        console.log(`[CopperPic Riddle] Player ${playerId} answered incorrectly: "${answer}"`);
+        log("GAME", "COPPERPICRIDD", "cyan", playerId, `Incorrect answer: "${answer}"`);
       }
 
       // Return result
@@ -485,13 +544,13 @@ app.post("/finalRiddle-input", (req, res) => {
     [playerId],
     (err, row) => {
       if (err) {
-        console.log(`[FinalRiddle] DB error for player=${playerId}: ${err.message}`);
+        log("GAME", "FINAL RIDDLE", "red", playerId, `DB error: ${err.message}`);
         return res.status(500).json({ correct: false });
       }
 
       if (!row) {
         // Player does not exist
-        console.log(`[FinalRiddle] Player not found in DB: ${playerId}`);
+        log("GAME", "FINAL RIDDLE", "red", playerId, ` Player not found in DB`);
         return res.status(400).json({ correct: false });
       }
 
@@ -508,7 +567,7 @@ app.post("/finalRiddle-input", (req, res) => {
 
       // Log incorrect answers
       if (!correct) {
-        console.log(`[FinalRiddle] Player ${playerId} answered incorrectly: "${answer}"`);
+        log("GAME", "FINAL RIDDLE", "cyan", playerId, `Incorrect answer: "${answer}"`);
       }
 
       // Return result
@@ -518,4 +577,4 @@ app.post("/finalRiddle-input", (req, res) => {
 });
 //#endregion HSP JS
 
-app.listen(PORT, ()=>console.log(`Backend running on http://localhost:${PORT}`));
+app.listen(PORT, ()=>log("SYSTEM", "STARTUP", "magenta", 0, `Backend running on http://localhost:${PORT}`));
