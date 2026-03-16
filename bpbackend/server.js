@@ -135,7 +135,7 @@ app.post("/resume", (req, res) => {
 
 // Update step
 app.post("/update-step", (req, res) => {
-  const { playerId } = req.body;
+  const { playerId, screenStep } = req.body;
 
   // Check that playerId was provided
   if (!playerId) {
@@ -143,38 +143,52 @@ app.post("/update-step", (req, res) => {
     return res.status(400).json({ success: false, message: "playerId missing" });
   }
 
-  // Increment the step in the database
-  db.run(
-    "UPDATE players SET step = step + 1 WHERE playerId = ?",
+
+
+  // First get the current step
+  db.get(
+    "SELECT step FROM players WHERE playerId = ?",
     [playerId],
-    function(err) {
+    (err, row) => {
       if (err) {
-        console.log(`[UPDATE FAIL] player=${playerId} DB error: ${err.message}`);
+        console.log(`[UPDATE FAIL] player=${playerId} DB select error: ${err.message}`);
         return res.status(500).json({ success: false, message: "Database error" });
       }
 
-      // Check if a row was actually updated (player exists)
-      if (this.changes === 0) {
+      if (!row) {
         console.log(`[UPDATE FAIL] player=${playerId} not found in DB`);
         return res.status(404).json({ success: false, message: "player not found" });
       }
 
-      // Retrieve the updated step value to send back
-      db.get(
-        "SELECT step FROM players WHERE playerId = ?",
-        [playerId],
-        (err, row) => {
+      const currentStep = row.step;
+
+      // If screenStep is not bigger, skip update
+      if (screenStep <= currentStep) {
+        console.log(`[SKIP] player=${playerId}, screenStep=${screenStep}, currentStep=${currentStep}`);
+        return res.json({ success: true, skipped: true });
+      }
+
+      // Otherwise update step
+      db.run(
+        "UPDATE players SET step = ? WHERE playerId = ?",
+        [screenStep, playerId],
+        function (err) {
           if (err) {
-            console.log(`[UPDATE FAIL] player=${playerId} DB select error: ${err.message}`);
+            console.log(`[UPDATE FAIL] player=${playerId} DB error: ${err.message}`);
             return res.status(500).json({ success: false, message: "Database error" });
           }
 
-          console.log(`[UPDATE] player=${playerId}, newStep=${row.step}`);
+          console.log(`[UPDATE] player=${playerId}, newStep=${screenStep}`);
           res.json({ success: true });
         }
       );
     }
   );
+
+
+
+
+  
 });
 //#endregion GENERAL JS
 //#region HSP JS

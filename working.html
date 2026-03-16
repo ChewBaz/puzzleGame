@@ -74,6 +74,7 @@ input{padding:10px; width:100%; margin-bottom:10px;}
 
   <button onclick="HSP_xyzPuzzle_Screen_submitAnswer()">Proceed</button>
   <button onclick="HSP_xyzPuzzle_Screen_showHint()">Show Hints</button>
+  <button onclick="go('HSP_intro_Screen')">Go back</button>
 </div>
 
 <!-- HSP XYZPUZZLE HINT SCREEN-->
@@ -93,6 +94,7 @@ input{padding:10px; width:100%; margin-bottom:10px;}
   </p>
   <p>GPS Coordinates: 47°30'52.3"N 19°04'40.0"E</p>
   <button onclick="HSP_honfoglalas_Screen_Continue()">Continue</button>
+  <button onclick="go('HSP_xyzPuzzle_Screen')">Go back</button>
 </div>
 
 <!-- HSP THE ONE EYED WATCHER SCREEN -->
@@ -101,6 +103,7 @@ input{padding:10px; width:100%; margin-bottom:10px;}
   <p>Gåta för att hitta sten med ögat</p>
   <button onclick="HSP_findStone_Screen_showHint()">Show Hint</button>
   <button onclick="HSP_findStone_Screen_Continue()">Continue</button>
+  <button onclick="go('HSP_honfoglalas_Screen')">Go back</button>
 </div>
 
 <!-- HSP THE ONE EYED WATCHER HINT SCREEN -->
@@ -115,6 +118,7 @@ input{padding:10px; width:100%; margin-bottom:10px;}
   <h2>Följ kartan</h2>
   <p>Gå 8 norödst blabla</p>
   <button onclick="HSP_mapPuzzle_Screen_Continue()">Continue</button>
+  <button onclick="go('HSP_findStone_Screen')">Go back</button>
 </div>
 
 <!-- HSP MATTHIAS SAYS HELLO SCREEN -->
@@ -124,6 +128,7 @@ input{padding:10px; width:100%; margin-bottom:10px;}
   <input id="HSP_matthiasGreet_Screen_Input" placeholder="Enter your answer here">
   <button onclick="HSP_matthiasGreet_Screen_submitAnswer()">Proceed</button>
   <button onclick="HSP_matthiasGreet_Screen_showHint()">Show Hint</button>
+  <button onclick="go('HSP_mapPuzzle_Screen')">Go back</button>
 </div>
 
 <!-- HSP MATTHIAS SAYS HELLO HINT SCREEN-->
@@ -138,6 +143,7 @@ input{padding:10px; width:100%; margin-bottom:10px;}
   <h2>Historic text about Matthias</h2>
   <p>text om matthias.</p>
   <button onclick="HSP_matthiasHistory_Screen_Continue()">Continue</button>
+  <button onclick="go('HSP_matthiasGreet_Screen')">Go back</button>
 </div>
 
 <!-- HSP MATTHIAS GIVES SHADOW RIDDLE -->
@@ -147,6 +153,7 @@ input{padding:10px; width:100%; margin-bottom:10px;}
   <input id="HSP_matthiasShadowRiddle_Screen_Input" placeholder="Enter his name here">
   <button onclick="HSP_matthiasShadowRiddle_Screen_submitAnswer()">Proceed</button>
   <button onclick="HSP_matthiasShadowRiddle_Screen_showHint()">Show Hint</button>
+  <button onclick="go('HSP_matthiasHistory_Screen')">Go back</button>
 </div>
 
 <!-- HSP MATTHIAS SHADOW RIDDLE HINT SCREEN-->
@@ -162,6 +169,7 @@ input{padding:10px; width:100%; margin-bottom:10px;}
   <p>text om szent istvan. å han frågar om vilket land du är från</p>
   <input id="HSP_szentIstvanHistory_Screen_Input" placeholder="Enter your country here">
   <button onclick="HSP_szentIstvanHistory_Screen_submitAnswer()">Proceed</button>
+  <button onclick="go('HSP_matthiasShadowRiddle_Screen')">Go back</button>
 </div>
 
 <!-- HSP SZENT ISTVAN RIDDLE SCREEN  -->
@@ -186,6 +194,7 @@ input{padding:10px; width:100%; margin-bottom:10px;}
   <input id="HSP_szentIstvanRiddle_Screen_Input" placeholder="Who/what am I seeking?">
   <button onclick="HSP_szentIstvanRiddle_Screen_submitAnswer()">Proceed</button>
   <button onclick="HSP_szentIstvanRiddle_Screen_showHint()">Show Hints</button>
+  <button onclick="go('HSP_szentIstvanHistory_Screen')">Go back</button>
 </div>
 
 <!-- HSP SZENT ISTVAN RIDDLE HINT SCREEN-->
@@ -203,6 +212,7 @@ input{padding:10px; width:100%; margin-bottom:10px;}
   <p>meter</p>
   <button onclick="HSP_depthOfWellRiddle_Screen_submitAnswer()">Proceed</button>
   <button onclick="HSP_depthOfWellRiddle_Screen_showHint()">Show Hint</button>
+  <button onclick="go('HSP_szentIstvanRiddle_Screen')">Go back</button>
 </div>
 
 <!-- HSP DEPTH OF WELL RIDDLE HINT SCREEN-->
@@ -217,6 +227,7 @@ input{padding:10px; width:100%; margin-bottom:10px;}
   <h2>Text about cenotaph & gloriette</h2>
   <p>yes the text.</p>
   <button onclick="HSP_cenotaphGloriette_Screen_Continue()">Continue</button>
+  <button onclick="go('HSP_depthOfWellRiddle_Screen')">Go back</button>
 </div>
 
 <!-- HSP COPPER PICTURES RIDDLE SCREEN -->
@@ -230,6 +241,7 @@ input{padding:10px; width:100%; margin-bottom:10px;}
   <input id="HSP_copperPictureRiddle_Screen_Input" placeholder="Enter the depth">
   <button onclick="HSP_copperPictureRiddle_Screen_submitAnswer()">Proceed</button>
   <button onclick="HSP_copperPictureRiddle_Screen_showHint()">Show Hint</button>
+  <button onclick="go('HSP_cenotaphGloriette_Screen')">Go back</button>
 </div>
 
 <!-- HSP COPPER PICTURES RIDDLE HINT SCREEN-->
@@ -244,6 +256,7 @@ input{padding:10px; width:100%; margin-bottom:10px;}
   <h2>Text about arpads history </h2>
   <p>arpadyeshistory.</p>
   <button onclick="HSP_arpadHistory_Screen_Continue()">Continue</button>
+  <button onclick="go('HSP_copperPictureRiddle_Screen')">Go back</button>
 </div>
 
 <!-- HSP FINAL RIDDLE -->
@@ -253,6 +266,7 @@ input{padding:10px; width:100%; margin-bottom:10px;}
   <input id="HSP_finalRiddle_Screen_Input" placeholder="Enter answer">
   <button onclick="HSP_finalRiddle_Screen_submitAnswer()">Proceed</button>
   <button onclick="HSP_finalRiddle_Screen_showHint()">Show Hint</button>
+  <button onclick="go('HSP_arpadHistory_Screen')">Go back</button>
 </div>
 
 <!-- HSP FINAL RIDDLE HINT SCREEN-->
@@ -267,6 +281,7 @@ input{padding:10px; width:100%; margin-bottom:10px;}
   <h2>Wel done o text om bågen </h2>
   <p>yes bågtext + rabatter.</p>
   <button onclick="HSP_winning_Screen_Continue()">Continue</button>
+  <button onclick="go('HSP_finalRiddle_Screen')">Go back</button>
 </div>
 <!--#endregion HSP HTML-->
 <script>
@@ -282,11 +297,11 @@ function go(id){
 }
  
 //Sends playerId to server to make step incremented there
-function updateStep(callback){
+function updateStep(screenStep, callback){
   fetch("http://localhost:3000/update-step",{
     method:"POST",
     headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({ playerId })
+    body:JSON.stringify({ playerId, screenStep })
   }).then(()=>callback()).catch(()=>callback());
 }
 
@@ -342,7 +357,7 @@ function startHeroesSquarePuzzle(){
 
 // HSP Intro Screen → XYZ puzzle Screen
 function HSP_intro_Screen_Continue(){
-  updateStep(()=>go("HSP_xyzPuzzle_Screen"));
+  updateStep(1, ()=>go("HSP_xyzPuzzle_Screen"));
 }
 
 // HSP Submit XYZ puzzle
@@ -357,24 +372,24 @@ function HSP_xyzPuzzle_Screen_submitAnswer(){
     body:JSON.stringify({ playerId, X,Y,Z })
   }).then(res=>res.json()).then(data=>{
     if(data.correct){
-      updateStep(()=>go("HSP_honfoglalas_Screen"));
+      updateStep(2, ()=>go("HSP_honfoglalas_Screen"));
     } else alert("Incorrect. Check your X,Y,Z.");
   });
 }
 
 // HSP Honfoglalas Screen → The one eyed watcher Screen
 function HSP_honfoglalas_Screen_Continue(){
-  updateStep(()=>go("HSP_findStone_Screen"));
+  updateStep(3, ()=>go("HSP_findStone_Screen"));
 }
 
 // HSP The one eyed watcher Screen → MAP DIRECTIONS SCREEN
 function HSP_findStone_Screen_Continue(){
-  updateStep(()=>go("HSP_mapPuzzle_Screen"));
+  updateStep(4, ()=>go("HSP_mapPuzzle_Screen"));
 }
 
 // HSP MAP DIRECTIONS Screen → Matthias says hello Screen
 function HSP_mapPuzzle_Screen_Continue(){
-  updateStep(()=>go("HSP_matthiasGreet_Screen"));
+  updateStep(5, ()=>go("HSP_matthiasGreet_Screen"));
 }
 
 // HSP Matthias puzzle
@@ -386,7 +401,7 @@ function HSP_matthiasGreet_Screen_submitAnswer(){
     body:JSON.stringify({ playerId, answer })
   }).then(res=>res.json()).then(data=>{
     if(data.correct){
-      updateStep(()=>go("HSP_matthiasHistory_Screen"));
+      updateStep(6, ()=>go("HSP_matthiasHistory_Screen"));
     } else alert("Incorrect.");
   });
 }
@@ -399,14 +414,14 @@ function HSP_matthiasShadowRiddle_Screen_submitAnswer(){
     body:JSON.stringify({ playerId, answer })
   }).then(res=>res.json()).then(data=>{
     if(data.correct){
-      updateStep(()=>go("HSP_szentIstvanHistory_Screen"));
+      updateStep(7, ()=>go("HSP_szentIstvanHistory_Screen"));
     } else alert("Incorrect.");
   });
 }
 
 // HSP Upon pressing continue
 function HSP_matthiasHistory_Screen_Continue(){
-  updateStep(()=>go("HSP_matthiasShadowRiddle_Screen"));
+  updateStep(8, ()=>go("HSP_matthiasShadowRiddle_Screen"));
 }
 
 function HSP_szentIstvanHistory_Screen_submitAnswer(){
@@ -417,7 +432,7 @@ function HSP_szentIstvanHistory_Screen_submitAnswer(){
     body:JSON.stringify({ playerId, answer })
   }).then(res=>res.json()).then(data=>{
     if(data.correct){
-      updateStep(()=>go("HSP_szentIstvanRiddle_Screen"));
+      updateStep(9, ()=>go("HSP_szentIstvanRiddle_Screen"));
     } else alert("Incorrect.");
   });
 }
@@ -430,7 +445,7 @@ function HSP_szentIstvanRiddle_Screen_submitAnswer(){
     body:JSON.stringify({ playerId, answer })
   }).then(res=>res.json()).then(data=>{
     if(data.correct){
-      updateStep(()=>go("HSP_depthOfWellRiddle_Screen"));
+      updateStep(10, ()=>go("HSP_depthOfWellRiddle_Screen"));
     } else alert("Incorrect.");
   });
 }
@@ -443,13 +458,13 @@ function HSP_depthOfWellRiddle_Screen_submitAnswer(){
     body:JSON.stringify({ playerId, answer })
   }).then(res=>res.json()).then(data=>{
     if(data.correct){
-      updateStep(()=>go("HSP_cenotaphGloriette_Screen"));
+      updateStep(11, ()=>go("HSP_cenotaphGloriette_Screen"));
     } else alert("Incorrect.");
   });
 }
 
 function HSP_cenotaphGloriette_Screen_Continue(){
-  updateStep(()=>go("HSP_copperPictureRiddle_Screen"));
+  updateStep(12, ()=>go("HSP_copperPictureRiddle_Screen"));
 }
 
 function HSP_copperPictureRiddle_Screen_submitAnswer(){
@@ -460,13 +475,13 @@ function HSP_copperPictureRiddle_Screen_submitAnswer(){
     body:JSON.stringify({ playerId, answer })
   }).then(res=>res.json()).then(data=>{
     if(data.correct){
-      updateStep(()=>go("HSP_arpadHistory_Screen"));
+      updateStep(13, ()=>go("HSP_arpadHistory_Screen"));
     } else alert("Incorrect.");
   });
 }
 
 function HSP_arpadHistory_Screen_Continue(){
-  updateStep(()=>go("HSP_finalRiddle_Screen"));
+  updateStep(13, ()=>go("HSP_finalRiddle_Screen"));
 }
 
 function HSP_finalRiddle_Screen_submitAnswer(){
@@ -477,7 +492,7 @@ function HSP_finalRiddle_Screen_submitAnswer(){
     body:JSON.stringify({ playerId, answer })
   }).then(res=>res.json()).then(data=>{
     if(data.correct){
-      updateStep(()=>go("HSP_winning_Screen"));
+      updateStep(14, ()=>go("HSP_winning_Screen"));
     } else alert("Incorrect.");
   });
 }
