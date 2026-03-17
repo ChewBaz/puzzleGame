@@ -1,12 +1,21 @@
 //#region BACKBONE JS
 const express = require("express");
 const cors = require("cors");
+const rateLimit = require("express-rate-limit");
 const { ERROR } = require("sqlite3");
 const app = express();
 const PORT = 3000;
 
 app.use(cors());
 app.use(express.json());
+
+//Protection against server getting overloaded by to many requests 
+const limiter = rateLimit({
+  windowMs: 10 * 1000, // 10 seconds
+  max: 10,             // max 10 requests per IP
+  message: "Too many requests, slow down"
+});
+app.use(limiter);
 //#endregion BACKBONE JS
 //#region DB INIT JS
 const sqlite3 = require("sqlite3").verbose();
