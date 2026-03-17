@@ -22,6 +22,10 @@ input{padding:10px; width:100%; margin-bottom:10px;}
 <body>
 
 <!--#region GENERAL HTML-->
+<!-- SERVER NOT RESPONDING SCREEN-->
+<div id="serverNotResponding_Screen" class="screen">
+  <h1>Server not responding, try again later</h1>
+</div>
 
 <!-- WELCOME SCREEN-->
 <div id="welcome_Screen" class="screen active">
@@ -295,6 +299,25 @@ function go(id){
   document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
   document.getElementById(id).classList.add("active");
 }
+
+
+async function checkServerAlive() {
+  try {
+    const controller = new AbortController();
+    setTimeout(() => controller.abort(), 200); //200 ms
+
+    const res = await fetch("http://localhost:3000/ping", {
+      signal: controller.signal
+    });
+
+    if (!res.ok) throw new Error();
+    
+  } catch {
+    go("serverNotResponding_Screen");
+  }
+}
+
+window.addEventListener("load", checkServerAlive);
  
 //Sends playerId to server to make step incremented there
 function updateStep(screenStep, callback){
@@ -302,7 +325,11 @@ function updateStep(screenStep, callback){
     method:"POST",
     headers:{"Content-Type":"application/json"},
     body:JSON.stringify({ playerId, screenStep })
-  }).then(()=>callback()).catch(()=>callback());
+  }).then(()=>callback()).catch(() => {
+    //  .catch(()=>callback());
+    //checkServerAlive(); //Check when player tries to proceed if server is down
+    go("serverNotResponding_Screen"); //cleaner?
+  });
 }
 
 // Resume puzzle with code
@@ -337,6 +364,8 @@ function resumePuzzle(){
     else if(step===13) go("HSP_arpadHistory_Screen");
     else if(step===14) go("HSP_finalRiddle_Screen");
     else if(step>=15) go("HSP_winning_Screen");
+  }).catch(() => {
+    go("serverNotResponding_Screen"); //if server is down
   });
 }
 // HSP Start puzzle
@@ -350,6 +379,8 @@ function startHeroesSquarePuzzle(){
     playerId = data.playerId;
     go("HSP_intro_Screen");
     alert(`Your secret code: ${playerId}`);
+  }).catch(() => {
+    go("serverNotResponding_Screen"); //if server is down
   });
 }
 //#endregion GENERAL JS

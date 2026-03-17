@@ -16,6 +16,7 @@ const limiter = rateLimit({
   message: "Too many requests, slow down"
 });
 app.use(limiter);
+
 //#endregion BACKBONE JS
 //#region DB INIT JS
 const sqlite3 = require("sqlite3").verbose();
@@ -91,6 +92,11 @@ function log(sysOrGame, type, paint, playerNr, message, ...args) {
 
 }
 
+
+app.get("/ping", (req, res) => {
+  log("SYSTEM", "PING", "magenta", 0, "IP HASDHASUD PINGED THE SERVER");
+  res.sendStatus(200);
+});
 // -------------------- CLEANUP OLD PLAYERS --------------------
 
 // Function to remove players whose timestamp is older than 30 days
