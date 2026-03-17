@@ -30,6 +30,19 @@ db.run(`
     country TEXT
   )
 `);
+
+db.run(`
+  CREATE TABLE IF NOT EXISTS stats (
+    id INTEGER PRIMARY KEY,
+    visitors INTEGER
+  )
+`);
+
+db.run(`
+  INSERT OR IGNORE INTO stats (id, visitors)
+  VALUES (1, 0)
+`);
+
 //#endregion DB INIT JS
 
 //#region GENERAL JS
@@ -94,8 +107,36 @@ function log(sysOrGame, type, paint, playerNr, message, ...args) {
 
 
 app.get("/ping", (req, res) => {
-  log("SYSTEM", "PING", "magenta", 0, "IP HASDHASUD PINGED THE SERVER");
+  log("SYSTEM", "PING", "magenta", 0, "SOMEONE HAS PINGED THE SERVER");
   res.sendStatus(200);
+});
+
+app.post("/visit", (req, res) => {
+  db.run(
+    "UPDATE stats SET visitors = visitors + 1 WHERE id = 1",
+    function (err) {
+      if (err) {
+        log("SYSTEM", "NEW VISITOR", "red", 0, `DB error: ${err.message}`);
+        return res.sendStatus(500);
+      }
+      
+    db.get("SELECT visitors FROM stats WHERE id = 1", (err, row) => {
+      if (err) {
+        log("SYSTEM", "NEW VISIOR", "red", 0, `DB error: Failed to get visitor count: ${err.message}`);
+        return;
+      }
+
+      if (!row) {
+        log("SYSTEM", "NEW VISIOR", "red", 0, "DB warning: Visitor row not found, defaulting to 0");
+        return;
+      }
+
+      log("SYSTEM", "NEW VISITOR", "green", 0, `TOTAL VISITORS: ${row.visitors}`);
+    });
+
+      res.sendStatus(200);
+    }
+  );
 });
 // -------------------- CLEANUP OLD PLAYERS --------------------
 

@@ -300,6 +300,14 @@ function go(id){
   document.getElementById(id).classList.add("active");
 }
 
+function countVisit() {
+  if (!localStorage.getItem("visited")) {
+    localStorage.setItem("visited", "true");
+    fetch("http://localhost:3000/visit", {
+      method: "POST"
+    });
+  }
+}
 
 async function checkServerAlive() {
   try {
@@ -311,11 +319,12 @@ async function checkServerAlive() {
     });
 
     if (!res.ok) throw new Error();
-    
+    countVisit();
   } catch {
     go("serverNotResponding_Screen");
   }
 }
+
 
 window.addEventListener("load", checkServerAlive);
  
