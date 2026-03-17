@@ -1,0 +1,136 @@
+/* styles.css */
+
+/* Body and general screen styling */
+body {
+  margin: 0;
+  font-family: serif;
+  background: #f5f0e6;
+  color: #2b2418;
+  padding: 0 10px; /* mobile-friendly padding */
+}
+
+.screen {
+  display: none;
+  padding: 20px;
+  max-width: 700px;
+  margin: auto;
+  box-sizing: border-box;
+  min-height: 80vh; /* ensures scroll if content too long */
+  overflow-y: auto;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* Headings and paragraphs */
+h1, h2, h3 {
+  text-align: center;
+  font-size: clamp(1.2rem, 5vw, 2rem);
+}
+
+p {
+  line-height: 1.5;
+  font-size: clamp(1rem, 4vw, 1.2rem);
+}
+
+/* Buttons */
+button {
+  padding: 12px 20px;
+  margin: 5px 0;
+  cursor: pointer;
+  font-size: 1rem;
+  width: 100%; /* full width on mobile */
+  max-width: 300px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Inputs */
+input {
+  padding: 12px;
+  width: 100%;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+  font-size: 1rem;
+}
+
+/* Cards */
+.card {
+  border: 1px solid #ccc;
+  padding: 12px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.card:hover {
+  background: #eee;
+}
+
+/* Stack puzzle inputs vertically on mobile */
+.puzzle-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (min-width: 600px) {
+  .puzzle-inputs {
+    flex-direction: row; /* side by side on larger screens */
+  }
+  .puzzle-inputs input {
+    flex: 1;
+  }
+}
+
+/* Full-screen overlay (hidden by default) */
+#messageOverlay {
+  display: none;                 /* hidden until JS triggers */
+  position: fixed;               /* cover entire screen */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);  /* semi-transparent dark background */
+  z-index: 10000;
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Modal box inside overlay */
+.overlayBox {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 90%;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;   /* spacing between message and button */
+}
+
+/* Message paragraph */
+#overlayMessage {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+/* Close button */
+#overlayCloseButton {
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 1rem;
+  border: 1px solid #333;
+  background: #f5f0e6;
+  border-radius: 5px;
+}
+
+#overlayCloseButton:hover {
+  background: #e0d9c8;
+}

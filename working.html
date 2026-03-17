@@ -6,7 +6,8 @@
 <!--<meta name="viewport" content="width=device-width, initial-scale=1.0">-->
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Heroes' Square Puzzle</title>
-<style>
+<link rel="stylesheet" href="styles.css">
+<!--<style>
 body { margin:0; font-family: serif; background:#f5f0e6; color:#2b2418; }
 .screen { display:none; padding:20px; max-width:700px; margin:auto; }
 .screen.active { display:block; }
@@ -16,13 +17,24 @@ button{padding:10px 20px; margin:5px 0; cursor:pointer;}
 input{padding:10px; width:100%; margin-bottom:10px;}
 .card{border:1px solid #ccc; padding:10px; margin-bottom:10px; cursor:pointer;}
 .card:hover{background:#eee;}
-</style>
+
+</style>-->
 </head>
 <!--#endregion STRUCTURE HTML-->
 <body>
 
 <!--#region GENERAL HTML-->
 <!-- SERVER NOT RESPONDING SCREEN-->
+
+<!-- Blocking message overlay -->
+<div id="messageOverlay">
+  <div class="overlayBox">
+    <p id="overlayMessage"></p>
+    <button id="overlayCloseButton">Close</button>
+  </div>
+</div>
+
+
 <div id="serverNotResponding_Screen" class="screen">
   <h1>Server not responding, try again later</h1>
 </div>
@@ -293,6 +305,30 @@ let playerId = null;
 
 //#region GENERAL JS
 
+let overlayCallback = null; // store callback to run on close
+
+function showMessage(msg, callback) {
+  const overlay = document.getElementById("messageOverlay");
+  const text = document.getElementById("overlayMessage");
+
+  text.textContent = msg;       // set the message
+  overlay.style.display = "flex";  // show modal
+
+  overlayCallback = callback;   // store the callback
+}
+
+// Close button
+document.getElementById("overlayCloseButton").addEventListener("click", () => {
+  const overlay = document.getElementById("messageOverlay");
+  overlay.style.display = "none";
+
+  // Run callback if provided
+  if (overlayCallback) {
+    overlayCallback();
+    overlayCallback = null; // clear for next time
+  }
+});
+
 //Move to another screen on the website 
 function go(id){
   console.log("Switching screen to:", id);
@@ -325,7 +361,6 @@ async function checkServerAlive() {
   }
 }
 
-
 window.addEventListener("load", checkServerAlive);
  
 //Sends playerId to server to make step incremented there
@@ -352,7 +387,7 @@ function resumePuzzle(){
     headers:{"Content-Type":"application/json"},
     body:JSON.stringify({playerId:code})
   }).then(res=>res.json()).then(data=>{
-    if(!data.success) return alert("Invalid code");
+    if(!data.success) return showMessage(`Invalid code`);;
 
     playerId = code;
     step = data.step;
@@ -386,8 +421,9 @@ function startHeroesSquarePuzzle(){
   }).then(res=>res.json()).then(data=>{
     console.error("playerId received from server!", data);
     playerId = data.playerId;
-    go("HSP_intro_Screen");
-    alert(`Your secret code: ${playerId}`);
+    showMessage(`Your secret code: ${playerId}`, () => {
+      go("HSP_intro_Screen");
+    });
   }).catch(() => {
     go("serverNotResponding_Screen"); //if server is down
   });
@@ -413,9 +449,12 @@ function HSP_xyzPuzzle_Screen_submitAnswer(){
   }).then(res=>res.json()).then(data=>{
     if(data.correct){
       updateStep(2, ()=>go("HSP_honfoglalas_Screen"));
-    } else alert("Incorrect. Check your X,Y,Z.");
+    } else showMessage(`Incorrect. Check your X,Y,Z.`);
   });
 }
+
+    
+
 
 // HSP Honfoglalas Screen → The one eyed watcher Screen
 function HSP_honfoglalas_Screen_Continue(){
@@ -442,7 +481,7 @@ function HSP_matthiasGreet_Screen_submitAnswer(){
   }).then(res=>res.json()).then(data=>{
     if(data.correct){
       updateStep(6, ()=>go("HSP_matthiasHistory_Screen"));
-    } else alert("Incorrect.");
+    } else showMessage(`Incorrect`);
   });
 }
 
@@ -455,7 +494,7 @@ function HSP_matthiasShadowRiddle_Screen_submitAnswer(){
   }).then(res=>res.json()).then(data=>{
     if(data.correct){
       updateStep(7, ()=>go("HSP_szentIstvanHistory_Screen"));
-    } else alert("Incorrect.");
+    } else showMessage(`Incorrect`);
   });
 }
 
@@ -473,7 +512,7 @@ function HSP_szentIstvanHistory_Screen_submitAnswer(){
   }).then(res=>res.json()).then(data=>{
     if(data.correct){
       updateStep(9, ()=>go("HSP_szentIstvanRiddle_Screen"));
-    } else alert("Incorrect.");
+    } else showMessage(`Incorrect`);
   });
 }
 
@@ -486,7 +525,7 @@ function HSP_szentIstvanRiddle_Screen_submitAnswer(){
   }).then(res=>res.json()).then(data=>{
     if(data.correct){
       updateStep(10, ()=>go("HSP_depthOfWellRiddle_Screen"));
-    } else alert("Incorrect.");
+    } else showMessage(`Incorrect`);
   });
 }
 
@@ -499,7 +538,7 @@ function HSP_depthOfWellRiddle_Screen_submitAnswer(){
   }).then(res=>res.json()).then(data=>{
     if(data.correct){
       updateStep(11, ()=>go("HSP_cenotaphGloriette_Screen"));
-    } else alert("Incorrect.");
+    } else showMessage(`Incorrect`);
   });
 }
 
@@ -516,7 +555,7 @@ function HSP_copperPictureRiddle_Screen_submitAnswer(){
   }).then(res=>res.json()).then(data=>{
     if(data.correct){
       updateStep(13, ()=>go("HSP_arpadHistory_Screen"));
-    } else alert("Incorrect.");
+    } else showMessage(`Incorrect`);
   });
 }
 
@@ -533,7 +572,7 @@ function HSP_finalRiddle_Screen_submitAnswer(){
   }).then(res=>res.json()).then(data=>{
     if(data.correct){
       updateStep(15, ()=>go("HSP_winning_Screen"));
-    } else alert("Incorrect.");
+    } else showMessage(`Incorrect`);
   });
 }
 
