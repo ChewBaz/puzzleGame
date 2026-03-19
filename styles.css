@@ -375,3 +375,40 @@ input:focus {
     transform: scale(1);
   }
 }
+
+
+.falling-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.falling {
+  position: absolute;
+  top: -60px;
+  opacity: 1; /*0.12*/
+
+  animation: fallAndSpin linear infinite;
+  transform-origin: center;
+}
+
+/* More natural movement */
+@keyframes fallAndSpin {
+  0% {
+    transform: translateY(-20px) rotate(0deg);;
+  }
+  100% {
+    /*transform: translateY(110vh) translateX(-20px);*/
+    transform: translateY(110vh) rotate(360deg);;
+  }
+}
+
+
+
+
+
