@@ -64,7 +64,7 @@ button {
   max-width: 300px;
   display: block;
 
-  background: linear-gradient(145deg, #d6c3a3, #b89b6c);
+  background: linear-gradient(145deg, #da9100, #ffbf00);
   border: 1px solid #7a623e;
   border-radius: 6px;
   color: #2b2418;
@@ -370,7 +370,7 @@ input:focus {
   font-size: 1.1rem;
   font-weight: bold;
 
-  background: linear-gradient(145deg, #cfae6e, #a8843d);
+  background: linear-gradient(145deg, #da9100, #ffd700);
   color: #2b2418;
 
   border: 1px solid #7a623e;
