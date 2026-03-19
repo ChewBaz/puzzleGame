@@ -1,50 +1,86 @@
-/* styles.css */
+/* Import a more atmospheric font */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=IM+Fell+English&display=swap');
 
-/* Body and general screen styling */
+/* Body */
 body {
   margin: 0;
-  font-family: serif;
-  background: #f5f0e6;
+  font-family: 'Playfair Display', serif;
+  background: radial-gradient(circle at center, #f5f0e6 0%, #e8dcc7 100%);
   color: #2b2418;
-  padding: 0 10px; /* mobile-friendly padding */
+  padding: 0 10px;
 }
 
+/* Screen container */
 .screen {
   display: none;
-  padding: 20px;
+  padding: 25px;
   max-width: 700px;
-  margin: auto;
+  margin: 30px auto;
   box-sizing: border-box;
-  min-height: 80vh; /* ensures scroll if content too long */
-  overflow-y: auto;
+  min-height: 80vh;
+  background: rgba(255, 250, 240, 0.85);
+  border: 1px solid #c8b89c;
+  border-radius: 10px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  backdrop-filter: blur(3px);
 }
 
 .screen.active {
   display: block;
 }
 
-/* Headings and paragraphs */
+/* Headings */
 h1, h2, h3 {
   text-align: center;
-  font-size: clamp(1.2rem, 5vw, 2rem);
+  font-family: 'IM Fell English', serif;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
 }
 
+h1 {
+  font-size: 2rem;
+}
+
+h2 {
+  font-size: 1.6rem;
+}
+
+/* Text */
 p {
-  line-height: 1.5;
-  font-size: clamp(1rem, 4vw, 1.2rem);
+  line-height: 1.6;
+  font-size: 1.1rem;
+  font-family: 'IM Fell English';
+  text-align: center;
 }
 
 /* Buttons */
 button {
   padding: 12px 20px;
-  margin: 5px 0;
+  margin: 10px auto;
   cursor: pointer;
+  font-family: 'IM Fell English';
   font-size: 1rem;
-  width: 100%; /* full width on mobile */
+  width: 100%;
   max-width: 300px;
   display: block;
-  margin-left: auto;
-  margin-right: auto;
+
+  background: linear-gradient(145deg, #d6c3a3, #b89b6c);
+  border: 1px solid #7a623e;
+  border-radius: 6px;
+  color: #2b2418;
+
+  box-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background: linear-gradient(145deg, #e0cfb0, #c2a776);
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(1px);
+  box-shadow: 1px 1px 3px rgba(0,0,0,0.2);
 }
 
 /* Inputs */
@@ -54,22 +90,27 @@ input {
   margin-bottom: 10px;
   box-sizing: border-box;
   font-size: 1rem;
+
+  background: #fffdf8;
+  border: 1px solid #bfa77a;
+  border-radius: 5px;
 }
 
-/* Cards */
-.card {
-  border: 1px solid #ccc;
-  padding: 12px;
-  margin-bottom: 10px;
-  cursor: pointer;
-  font-size: 1rem;
+input::placeholder {
+  color: #9c8b6b;
+  font-style: italic;
+  opacity: 1; /* fixes faded look on some browsers */
 }
 
-.card:hover {
-  background: #eee;
+input:focus {
+  outline: none;
+  border: 1px solid #7a623e;
+  box-shadow: 0 0 8px rgba(122, 98, 62, 0.5);
+  background: #fffaf0;
 }
 
-/* Stack puzzle inputs vertically on mobile */
+
+/* Puzzle inputs */
 .puzzle-inputs {
   display: flex;
   flex-direction: column;
@@ -78,59 +119,259 @@ input {
 
 @media (min-width: 600px) {
   .puzzle-inputs {
-    flex-direction: row; /* side by side on larger screens */
+    flex-direction: row;
   }
   .puzzle-inputs input {
     flex: 1;
   }
 }
 
-/* Full-screen overlay (hidden by default) */
+/* Overlay (dark cinematic effect) */
 #messageOverlay {
-  display: none;                 /* hidden until JS triggers */
-  position: fixed;               /* cover entire screen */
+  display: none;
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0,0,0,0.5);  /* semi-transparent dark background */
+  background: rgba(0,0,0,0.7);
   z-index: 10000;
-  display: none;
   justify-content: center;
   align-items: center;
 }
 
-/* Modal box inside overlay */
+/* Overlay box */
 .overlayBox {
-  background: #fff;
-  padding: 20px;
-  border-radius: 8px;
+  background: #fdf6e3;
+  padding: 25px;
+  border-radius: 10px;
   max-width: 90%;
   text-align: center;
-  box-shadow: 0 0 15px rgba(0,0,0,0.5);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;   /* spacing between message and button */
+
+  border: 1px solid #b89b6c;
+  box-shadow: 0 0 25px rgba(0,0,0,0.4);
+
+  animation: fadeIn 0.3s ease;
 }
 
-/* Message paragraph */
+/* Overlay text */
 #overlayMessage {
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.4;
+  font-size: 1.1rem;
 }
 
 /* Close button */
 #overlayCloseButton {
-  padding: 10px 20px;
-  cursor: pointer;
-  font-size: 1rem;
-  border: 1px solid #333;
-  background: #f5f0e6;
-  border-radius: 5px;
+  margin-top: 10px;
 }
 
-#overlayCloseButton:hover {
-  background: #e0d9c8;
+/* Subtle animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+
+
+
+/* Cards *//*
+.card {
+  border: 1px solid #bfa77a;
+  padding: 15px;
+  margin-bottom: 15px;
+  cursor: pointer;
+  background: #fffaf0;
+  border-radius: 8px;
+
+  box-shadow: 2px 3px 10px rgba(0,0,0,0.1);
+  transition: all 0.2s ease;
+}
+
+.card:hover {
+  background: #f2e6cc;
+  transform: translateY(-2px);
+}
+*/
+
+/* Card container */
+.card {
+  border: 1px solid #bfa77a;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fffaf0;
+  cursor: pointer;
+  box-shadow: 3px 5px 15px rgba(0,0,0,0.15);
+  transition: all 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 5px 10px 25px rgba(0,0,0,0.25);
+}
+
+/* Image section */
+.card-image {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  /* faded edges */
+  mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+}
+
+/* Optional dark overlay for readability */
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  /*background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.4));*/
+}
+
+/* Content */
+.card-content {
+  padding: 15px;
+  text-align: center;
+}
+
+/* Meta info row */
+.card-meta {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 10px;
+  font-size: 0.95rem;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.9rem;
+}
+
+
+
+/* FULLSCREEN OVERLAY */
+#puzzleOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(6px);
+
+  display: none;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 10000;
+}
+
+/* CARD */
+.overlay-card {
+  width: 90%;
+  max-width: 500px;
+
+  background: #fdf6e3;
+  border-radius: 12px;
+  overflow: hidden;
+
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+
+  animation: fadeInScale 0.3s ease;
+}
+
+/* IMAGE */
+.overlay-image {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.overlay-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* CONTENT */
+.overlay-content {
+  padding: 20px;
+  text-align: center;
+}
+
+/* DESCRIPTION */
+#overlay-description {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+/* META */
+.overlay-meta {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+/* MAIN CTA BUTTON (IMPORTANT PART 😉) */
+.start-button {
+  width: 100%;
+  padding: 14px;
+
+  font-size: 1.1rem;
+  font-weight: bold;
+
+  background: linear-gradient(145deg, #cfae6e, #a8843d);
+  color: #2b2418;
+
+  border: 1px solid #7a623e;
+  border-radius: 8px;
+
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+
+  transition: all 0.2s ease;
+}
+
+.start-button:hover {
+  background: linear-gradient(145deg, #e0c080, #b8954f);
+  transform: translateY(-2px);
+}
+
+/* CLOSE BUTTON */
+.close-button {
+  margin-top: 10px;
+  background: none;
+  border: none;
+  color: #6b5a3a;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ANIMATION */
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }

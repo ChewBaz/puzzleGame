@@ -34,6 +34,45 @@ input{padding:10px; width:100%; margin-bottom:10px;}
   </div>
 </div>
 
+<div id="puzzleOverlay">
+
+  <div class="overlay-card">
+
+    <!-- Image -->
+    <div class="overlay-image">
+      <img id="overlay-img" src="" alt="Puzzle Image">
+      <div class="overlay-image-fade"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="overlay-content">
+      <h2 id="overlay-title">Heroes’ Square</h2>
+
+      <p id="overlay-description">
+        Explore one of Budapest’s most iconic locations while solving ancient riddles.
+      </p>
+
+      <!-- Meta Info -->
+      <div class="overlay-meta">
+        <div class="meta-item">⚔️ <span id="overlay-difficulty">1/5</span></div>
+        <div class="meta-item">⏳ <span id="overlay-time">45 min</span></div>
+        <div class="meta-item">♿ <span id="overlay-access">Yes</span></div>
+      </div>
+
+      <!-- CTA Button -->
+      <button class="start-button">
+        Begin the Quest – 5€
+      </button>
+
+      <!-- Close -->
+      <button class="close-button">Close</button>
+
+    </div>
+
+  </div>
+
+</div>
+
 
 <div id="serverNotResponding_Screen" class="screen">
   <h1>Server not responding, try again later</h1>
@@ -55,11 +94,46 @@ input{padding:10px; width:100%; margin-bottom:10px;}
 <!-- MYSTERY LIST SCREEN-->
 <div id="mysteries_Screen" class="screen">
   <h2>Mysteries of Budapest</h2>
-
+<!--
   <div class="card" onclick="startHeroesSquarePuzzle()">
     <h3>Heroes’ Square</h3>
     <p>Our heroes will show you the way</p>
   </div>
+-->
+  
+<div class="card" onclick="openPuzzleOverlay({
+  title: 'Heroes’ Square',
+  description: 'Explore one of Budapest’s most iconic locations while solving ancient riddles.',
+  difficulty: '3/5',
+  time: '90 min',
+  access: 'Yes',
+  img: 'media/heroes-square-card.jpg'
+})">
+
+  <div class="card-image">
+    <img src="media/heroes-square-card.jpg" alt="Heroes Square">
+    <div class="card-overlay"></div>
+  </div>
+
+  <div class="card-content">
+    <h3>Heroes’ Square</h3>
+    <p>Our heroes will show you the way</p>
+
+    <div class="card-meta">
+      <div class="meta-item">
+        ⚔️ <span>3/5</span>
+      </div>
+      <div class="meta-item">
+        ⏳ <span>90 min</span>
+      </div>
+      <div class="meta-item">
+        ♿ <span>Yes</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
 </div>
 
 <!--#endregion GENERAL HTML-->
@@ -366,6 +440,43 @@ input{padding:10px; width:100%; margin-bottom:10px;}
 let playerId = null;
 
 //#region GENERAL JS
+
+// Get overlay elements
+const puzzleOverlay = document.getElementById("puzzleOverlay");
+const closeButton = document.querySelector(".close-button");
+const startButton = document.querySelector(".start-button");
+
+// OPEN overlay (you call this when clicking a card)
+function openPuzzleOverlay(data) {
+  // Example data usage (optional, you can expand this)
+  document.getElementById("overlay-title").textContent = data.title;
+  document.getElementById("overlay-description").textContent = data.description;
+  document.getElementById("overlay-difficulty").textContent = data.difficulty;
+  document.getElementById("overlay-time").textContent = data.time;
+  document.getElementById("overlay-access").textContent = data.access;
+  document.getElementById("overlay-img").src = data.img;
+
+  puzzleOverlay.style.display = "flex";
+}
+
+// CLOSE overlay (button)
+closeButton.addEventListener("click", () => {
+  puzzleOverlay.style.display = "none";
+});
+
+// CLOSE when clicking outside the card (very nice UX)
+puzzleOverlay.addEventListener("click", (e) => {
+  if (e.target === puzzleOverlay) {
+    puzzleOverlay.style.display = "none";
+  }
+});
+
+
+// 🎯 START / PAY BUTTON (PLACEHOLDER)
+startButton.addEventListener("click", () => {
+  puzzleOverlay.style.display = "none";
+  startHeroesSquarePuzzle(); 
+});
 
 
 
