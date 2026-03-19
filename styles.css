@@ -214,7 +214,23 @@ input:focus {
   height: 180px;
   overflow: hidden;
 }
+/* Make the card a positioned ancestor */
+.card {
+  position: relative;
+  overflow: hidden; /* optional, ensures flag doesn’t spill */
+}
 
+/* Flag styling */
+.card-content img {
+  width: 24px;          /* small size */
+  height: auto;         /* maintain aspect ratio */
+  position: absolute;   /* position relative to .card */
+  top: 190px;            /* distance from top */
+  left: 10px;           /* distance from left */
+  /*border-radius: 3px;   /* optional small rounded corners */
+  /*box-shadow: 0 1px 4px rgba(0,0,0,0.3); /* subtle shadow */
+  z-index: 10;          /* ensures it sits above other content */
+}
 .card-image img {
   width: 100%;
   height: 100%;
@@ -253,6 +269,9 @@ input:focus {
   gap: 3px;
   font-size: 0.9rem;
 }
+
+
+
 
 
 
@@ -295,18 +314,31 @@ input:focus {
   overflow: hidden;
 }
 
+
 .overlay-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-
-/* CONTENT */
+/* Ensure overlay content is positioned relative so absolute positioning works */
 .overlay-content {
+  position: relative;
   padding: 20px;
-  text-align: center;
 }
+
+/* Flag styling */
+.overlay-content img {
+  width: 24px;          /* small size */
+  height: auto;         /* maintain aspect ratio */
+  position: absolute;   /* position inside overlay-content */
+  top: 10px;            /* distance from top */
+  left: 10px;           /* distance from left */
+  /*border-radius: 3px;   /* optional, small rounded corners */
+  /*box-shadow: 0 1px 4px rgba(0,0,0,0.3); /* optional subtle shadow */
+  z-index: 10;          /* ensure it's above other elements */
+}
+
 
 /* DESCRIPTION */
 #overlay-description {
