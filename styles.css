@@ -328,6 +328,7 @@ input:focus {
   padding: 20px;
 }
 
+/* Flag styling */
 .overlay-content img {
   width: 24px;          /* small size */
   height: auto;         /* maintain aspect ratio */
@@ -338,7 +339,6 @@ input:focus {
   /*box-shadow: 0 1px 4px rgba(0,0,0,0.3); /* optional subtle shadow */
   z-index: 10;          /* ensure it's above other elements */
 }
-
 
 
 /* DESCRIPTION */

@@ -83,6 +83,7 @@ input{padding:10px; width:100%; margin-bottom:10px;}
   <h1>The Mysteries of Budapest</h1>
   <p>Explore Budapest and uncover the secrets hidden within its history!</p>
   <button onclick="go('mysteries_Screen')">Enter the Quest</button>
+  <button onclick="showMessage(`Embark on a thrilling adventure inspired by National Treasure with Nicholas Cage and The Da Vinci Code with Tom Hanks. Solve riddles, follow clues, explore Hungarian history, and uncover secrets that only the cleverest can reveal. Rewards await at the end.`)">What is this?</button>
 
   <div class="falling-container" id="falling-container"></div>
 
@@ -575,7 +576,7 @@ function countVisit() {
 async function checkServerAlive() {
   try {
     const controller = new AbortController();
-    setTimeout(() => controller.abort(), 200); //200 ms
+    setTimeout(() => controller.abort(), 1000); //200 ms
 
     const res = await fetch("http://localhost:3000/ping", {
       signal: controller.signal
