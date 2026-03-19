@@ -49,9 +49,9 @@ input{padding:10px; width:100%; margin-bottom:10px;}
       <h2 id="overlay-title">Heroes’ Square</h2>
 
       <p id="overlay-description">
-        Explore one of Budapest’s most iconic locations while solving ancient riddles.
+        Heroes’ Square hides stories of Hungary’s past. Explore its statues, monuments, and secrets, and put your wits to the test in a puzzle-filled adventure through history
       </p>
-
+      <img src="media/english_flag.webp" alt="Heroes Square">
       <!-- Meta Info -->
       <div class="overlay-meta">
         <div class="meta-item">⚔️ <span id="overlay-difficulty">1/5</span></div>
@@ -81,8 +81,10 @@ input{padding:10px; width:100%; margin-bottom:10px;}
 <!-- WELCOME SCREEN-->
 <div id="welcome_Screen" class="screen active">
   <h1>The Mysteries of Budapest</h1>
-  <p>Learn about the city of Budapest while solving its mysteries at the same time!</p>
+  <p>Explore Budapest and uncover the secrets hidden within its history!</p>
   <button onclick="go('mysteries_Screen')">Enter the Quest</button>
+
+  <div class="falling-container" id="falling-container"></div>
 
   <div>
     <p>Resume with Secret Code:</p>
@@ -103,7 +105,7 @@ input{padding:10px; width:100%; margin-bottom:10px;}
   
 <div class="card" onclick="openPuzzleOverlay({
   title: 'Heroes’ Square',
-  description: 'Explore one of Budapest’s most iconic locations while solving ancient riddles.',
+  description: 'Explore the statues, monuments, and secrets of Heroes’ Square, and put your wits to the test in a puzzle-filled adventure through history.',
   difficulty: '3/5',
   time: '90 min',
   access: 'Yes',
@@ -116,8 +118,9 @@ input{padding:10px; width:100%; margin-bottom:10px;}
   </div>
 
   <div class="card-content">
+    <img src="media/english_flag.webp" alt="Heroes Square">
     <h3>Heroes’ Square</h3>
-    <p>Our heroes will show you the way</p>
+    <p>Unravel the secrets of Budapest’s legendary square.y</p>
 
     <div class="card-meta">
       <div class="meta-item">
@@ -143,8 +146,7 @@ input{padding:10px; width:100%; margin-bottom:10px;}
 <div id="HSP_intro_Screen" class="screen">
   <h2>Heroes’ Square</h2>
   <p>Heroes’ Square is one of Budapest’s most important and iconic public spaces, located at the end of Andrássy Avenue next to City Park. It was created in 1896 to mark the thousandth anniversary of the Hungarian conquest of the Carpathian Basin and the foundation of the Hungarian state. The square’s centerpiece is the Millennium Monument, featuring a 36‑metre high column topped by a statue of the Archangel Gabriel and surrounded by sculptures of important figures in Hungarian history. On either side, a semicircular colonnade holds further statues of kings and national leaders. Heroes’ Square and Andrássy Avenue together are recognised as a UNESCO World Heritage Site for their cultural and historical significance.
-     Solve the puzzle, don’t delay,
-     It will unlock the next pathway.</p>
+</p>
   <button onclick="HSP_intro_Screen_Continue()">Continue</button>
 </div>
 
@@ -440,6 +442,58 @@ input{padding:10px; width:100%; margin-bottom:10px;}
 let playerId = null;
 
 //#region GENERAL JS
+
+const container = document.getElementById("falling-container");
+
+// your images (reuse same ones or add more)
+const images = [
+  "media/crown.png",
+  "media/langos.png",
+  "media/langos.png",
+  "media/crown.png"
+];
+
+// how many particles at once
+const PARTICLE_COUNT = 10;
+
+function createFallingItem() {
+  const img = document.createElement("img");
+
+  // random image
+  img.src = images[Math.floor(Math.random() * images.length)];
+  img.classList.add("falling");
+
+  // random horizontal position
+  img.style.left = Math.random() * 100 + "vw";
+
+  // random size
+  const size = 20 + Math.random() * 40;
+  img.style.width = size + "px";
+
+  // random duration (fall + spin)
+  const fallDuration = 10 + Math.random() * 15;
+  const spinDuration = 15 + Math.random() * 20;
+
+  img.style.animationDuration = `${fallDuration}s, ${spinDuration}s`;
+
+  // random delay (so they don’t start together)
+  img.style.animationDelay = `${Math.random() * 10}s`;
+
+  container.appendChild(img);
+
+  // remove after animation ends → prevents lag
+  setTimeout(() => {
+    img.remove();
+    createFallingItem(); // spawn a new one → continuous flow
+  }, fallDuration * 2000);
+}
+
+// create initial particles
+for (let i = 0; i < PARTICLE_COUNT; i++) {
+  createFallingItem();
+}
+
+
 
 // Get overlay elements
 const puzzleOverlay = document.getElementById("puzzleOverlay");
