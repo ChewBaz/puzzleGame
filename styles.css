@@ -474,3 +474,25 @@ input:focus {
   transform: scale(1.1);
 }
 
+
+
+.feedback-box {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.feedback-box textarea {
+  width: 100%;
+  max-width: 400px;
+  height: 100px;
+  padding: 10px;
+  font-family: 'IM Fell English';
+  font-size: 1rem;
+
+  border: 1px solid #bfa77a;
+  border-radius: 6px;
+  background: #fffaf0;
+
+  resize: none;
+  margin-bottom: 10px;
+}

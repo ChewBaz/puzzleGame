@@ -439,6 +439,22 @@ input{padding:10px; width:100%; margin-bottom:10px;}
   <button onclick="window.open(' https://www.minicards.hu/en/cards/', '_blank')">Discounts</button>
   <button onclick="HSP_winning_Screen_Continue()">Back to first page</button>
   <button onclick="go('HSP_finalRiddle_Screen')">Go back</button>
+
+  <div class="feedback-box">
+  <h3>Leave your feedback</h3>
+
+  <form action="https://formsubmit.co/YOUR_EMAIL@gmail.com" method="POST">
+    
+    <textarea name="message" placeholder="What did you think of the adventure?" required></textarea>
+
+    <!-- optional hidden stuff -->
+    <input type="hidden" name="_subject" value="New Puzzle Feedback!">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" value="">
+
+    <button type="submit" class="button-primary">Send Feedback</button>
+  </form>
+</div>
 </div>
 <!--#endregion HSP HTML-->
 
