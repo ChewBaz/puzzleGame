@@ -192,29 +192,56 @@ function generatePlayerId() {
   return Math.floor(100000 + Math.random()*900000).toString();
 }
 
+function generateUniquePlayerId(callback) {
+  const playerId = generatePlayerId();
+
+  db.get(
+    "SELECT playerId FROM players WHERE playerId = ?",
+    [playerId],
+    (err, row) => {
+      if (err) {
+        return callback(err, null);
+      }
+
+      if (row) {
+        // ❌ ID already exists → try again
+        return generateUniquePlayerId(callback);
+      } else {
+        // ✅ ID is unique
+        return callback(null, playerId);
+      }
+    }
+  );
+}
+
 // -------------------- Endpoints --------------------
 
 // Start puzzle
 app.post("/start-puzzle", (req, res) => {
-  const playerId = generatePlayerId();                     // generate a new playerId
-  const timestamp = Math.floor(Date.now() / 1000);         // current timestamp in seconds
-
-  // Insert the new player into the database
-  db.run(
-    "INSERT INTO players (playerId, step, timestamp, country) VALUES (?, ?, ?, ?)",
-    [playerId, 0, timestamp, null],
-    (err) => {
-      if (err) {
-        log("GAME", "START", "red", playerId,`error=${err.message}`);
-        return res.status(500).json({ error: "Failed to start puzzle" });
-      }
-
-
-      log("GAME", "START", "cyan", playerId, `step=0, timestamp=${timestamp}`);
-      // Send only playerId to frontend
-      res.json({ playerId });
+  generateUniquePlayerId((err, playerId) => {
+    if (err) {
+      log("GAME", "START", "red", 0, `ID generation error: ${err.message}`);
+      return res.status(500).json({ error: "Failed to start puzzle" });
     }
-  );
+    const timestamp = Math.floor(Date.now() / 1000);         // current timestamp in seconds
+
+    // Insert the new player into the database
+    db.run(
+      "INSERT INTO players (playerId, step, timestamp, country) VALUES (?, ?, ?, ?)",
+      [playerId, 0, timestamp, null],
+      (err) => {
+        if (err) {
+          log("GAME", "START", "red", playerId,`error=${err.message}`);
+          return res.status(500).json({ error: "Failed to start puzzle" });
+        }
+
+
+        log("GAME", "START", "cyan", playerId, `step=0, timestamp=${timestamp}`);
+        // Send only playerId to frontend
+        res.json({ playerId });
+      }
+    );
+  });
 });
 
 // Resume

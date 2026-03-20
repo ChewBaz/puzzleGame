@@ -479,6 +479,8 @@ input:focus {
 .feedback-box {
   margin-top: 20px;
   text-align: center;
+  margin: 20px auto;   /* THIS centers it horizontally */
+  max-width: 400px;    /* important so it doesn’t stretch full width */
 }
 
 .feedback-box textarea {
@@ -492,6 +494,8 @@ input:focus {
   border: 1px solid #bfa77a;
   border-radius: 6px;
   background: #fffaf0;
+
+  box-sizing: border-box;
 
   resize: none;
   margin-bottom: 10px;
