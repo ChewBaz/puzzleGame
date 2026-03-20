@@ -451,13 +451,11 @@ input:focus {
 
 
 .contact-icon {
-  position: absolute;
-  bottom: 20px;        /* distance from bottom */
-  left: 50%;           /* center horizontally */
-  transform: translateX(-50%);
-
+  display: block;          /* makes it a block element */
+  margin: 100px auto 0;     /* 20px top margin, auto horizontal margins to center */
+  width: 50px;             /* adjust as needed */
+  height: 50px;            /* maintain aspect ratio if desired */
   cursor: pointer;
-  text-align: center;
 }
 
 .contact-icon img {
@@ -520,4 +518,21 @@ input:focus {
 }
 
 
+
+/*Text formatting fixes mixed*/
+
+#puzzle-text, #GPS {
+  font-family: 'arial';
+}
+
+.centered-container {
+  display: flex;
+  justify-content: center; /* horizontal centering */
+  width: 100%;
+  margin: 10px auto; /* top & bottom spacing, adjust as needed */
+}
+
+#titkos {
+  text-align: left;
+}
 
