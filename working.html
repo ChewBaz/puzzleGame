@@ -627,14 +627,14 @@ function updateStep(screenStep, callback){
 function resumePuzzle(){
   let step = 0;
   const code = document.getElementById("resume-code").value.trim();
-  if(!code) return;
+  if(!code) return showMessage(`Invalid code`);
 
   fetch("http://localhost:3000/resume",{
     method:"POST",
     headers:{"Content-Type":"application/json"},
     body:JSON.stringify({playerId:code})
   }).then(res=>res.json()).then(data=>{
-    if(!data.success) return showMessage(`Invalid code`);;
+    if(!data.success) return showMessage(`Invalid code`);
 
     playerId = code;
     step = data.step;
