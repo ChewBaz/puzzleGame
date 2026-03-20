@@ -5,6 +5,8 @@ const rateLimit = require("express-rate-limit");
 const { ERROR } = require("sqlite3");
 const app = express();
 const PORT = 3000;
+const winston = require('winston');
+const path = require('path');
 
 app.use(cors());
 app.use(express.json());
@@ -47,6 +49,30 @@ db.run(`
 
 //#region GENERAL JS
 
+
+// Create a daily rotating log file using winston-daily-rotate-file
+const DailyRotateFile = require('winston-daily-rotate-file');
+
+//write consol log to logfile
+const transport = new DailyRotateFile({
+  filename: 'logs/backend-%DATE%.log',
+  datePattern: 'YYYY-MM-DD',
+  zippedArchive: false,
+  maxFiles: '365d', // keep 14 days
+  prepend: true,
+  createSymlink: true,
+  symlinkName: 'current.log'
+});
+
+const logger = winston.createLogger({
+  level: 'info',
+  format: winston.format.printf(info => `${info.message}`), // keep colors in message
+  transports: [
+    new winston.transports.Console(),
+    transport
+  ]
+});
+
 // Better logging functionality
 const colors = {
   green: "\x1b[32m",
@@ -76,11 +102,8 @@ function log(sysOrGame, type, paint, playerNr, message, ...args) {
     if (paint === "magenta") color = colors.magenta;
     if (paint === "cyan") color = colors.cyan;
 
-    console.log(
-      color + `${time} ${tagMain}${tagSub}` + message,
-      ...args,
-      colors.reset
-    );
+    //console.log(color + `${time} ${tagMain}${tagSub}` + message, ...args, colors.reset);
+    logger.info(color + `${time} ${tagMain}${tagSub}` + message, ...args, colors.reset); //write to logfile
 
   } else if(sysOrGame === "GAME"){
       const tagMain = "[GAME]".padEnd(8);
@@ -95,11 +118,8 @@ function log(sysOrGame, type, paint, playerNr, message, ...args) {
       if (paint === "gray") color = colors.gray;
       if (paint === "cyan") color = colors.cyan;
 
-      console.log(
-        color + `${time} ${tagMain}${tagSub}${player}` + message,
-        ...args,
-        colors.reset
-      );
+      //console.log(color + `${time} ${tagMain}${tagSub}${player}` + message, ...args, colors.reset);
+      logger.info(color + `${time} ${tagMain}${tagSub}${player}` + message, ...args, colors.reset); //write to logfile
   }
   
 
