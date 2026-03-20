@@ -77,7 +77,7 @@ button {
 }
 
 button:hover {
-  background: linear-gradient(145deg, #e0cfb0, #c2a776);
+  /*background: linear-gradient(145deg, #e0cfb0, #c2a776);*/
   transform: translateY(-1px);
 }
 
@@ -447,3 +447,30 @@ input:focus {
     transform: translateY(110vh) rotate(360deg);;
   }
 }
+
+
+
+.contact-icon {
+  position: absolute;
+  bottom: 20px;        /* distance from bottom */
+  left: 50%;           /* center horizontally */
+  transform: translateX(-50%);
+
+  cursor: pointer;
+  text-align: center;
+}
+
+.contact-icon img {
+  width: 40px;         /* adjust size */
+  height: auto;
+
+  opacity: 0.8;
+  transition: all 0.2s ease;
+}
+
+/* Hover effect (nice polish) */
+.contact-icon img:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
