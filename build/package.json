@@ -1,0 +1,15 @@
+{
+  "name": "frontendbuild",
+  "version": "1.0.0",
+  "scripts": {
+    "extract-js": "node extract-inline-js.js",
+    "copy-media": "cpx '../media/**/*' './media' && cpx '../index.html' './' && cpx '../styles.css' './'",
+    "frontend-part1-build": " replace-in-file /http://localhost:3000\\//g https://puzzlegamebackendtest.onrender.com index.html",
+    "frontend-part2-build": "npm run extract-js",
+    "frontend-part3-build": "javascript-obfuscator index.js index.js",
+    "frontend-build": "npm run copy-media && npm run frontend-part1-build && npm run frontend-part2-build && npm run frontend-part3-build"
+  },
+  "devDependencies": {
+    "cpx": "^1.5.0"
+  }
+}
