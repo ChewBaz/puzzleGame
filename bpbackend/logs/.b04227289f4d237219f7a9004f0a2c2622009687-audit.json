@@ -9,6 +9,16 @@
             "date": 1774017002407,
             "name": "logs\\backend-2026-03-20.log",
             "hash": "10f011b870f8af47b7c0b216ce2bab0aa8a9dbd3a8cf3c0bb3354f283d1e7abc"
+        },
+        {
+            "date": 1774219564977,
+            "name": "logs\\backend-2026-03-22.log",
+            "hash": "9d1f07b177cbaa87bba569a2c0dd4a34219730dd069b0cea03a07862b695237f"
+        },
+        {
+            "date": 1774347618293,
+            "name": "logs\\backend-2026-03-24.log",
+            "hash": "fd195b1e071c4438ec24287046f38da3d070c4a4e6c8e8562882a0d432f05daf"
         }
     ],
     "hashType": "sha256"
