@@ -1,2 +1,15 @@
 [35m11:20:18 [SYSTEM][CLEANUP]           Checking for players older than 1771755618 (30 days ago)
 [35m11:20:18 [SYSTEM][CLEANUP]           No old players to remove
+[35m12:55:44 [SYSTEM][CLEANUP]           Checking for players older than 1771761344 (30 days ago)
+[35m12:55:44 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m12:55:58 [SYSTEM][CLEANUP]           Checking for players older than 1771761358 (30 days ago)
+[35m12:55:58 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m12:55:58 [SYSTEM][CLEANUP]           No old players to remove
+[35m12:56:27 [SYSTEM][PING]              SOMEONE HAS PINGED THE SERVER
+[35m12:56:50 [SYSTEM][PING]              SOMEONE HAS PINGED THE SERVER
+[35m12:57:17 [SYSTEM][PING]              SOMEONE HAS PINGED THE SERVER
+[35m12:58:24 [SYSTEM][PING]              SOMEONE HAS PINGED THE SERVER
+[35m12:58:48 [SYSTEM][PING]              SOMEONE HAS PINGED THE SERVER
+[35m12:59:03 [SYSTEM][CLEANUP]           Checking for players older than 1771761543 (30 days ago)
+[35m12:59:03 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m12:59:03 [SYSTEM][CLEANUP]           No old players to remove
