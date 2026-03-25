@@ -1,0 +1,483 @@
+<!DOCTYPE html><!--#region STRUCTURE HTML--><html lang="en"><head>
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Heroes' Square Puzzle</title>
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<!--#endregion STRUCTURE HTML-->
+<body>
+
+<!--#region GENERAL HTML-->
+
+
+
+<div id="messageOverlay">
+  <div class="overlayBox">
+    <p id="overlayMessage"></p>
+    <button id="overlayCloseButton">Close</button>
+  </div>
+</div>
+
+<div id="puzzleOverlay">
+
+  <div class="overlay-card">
+
+    
+    <div class="overlay-image">
+      <img id="overlay-img" alt="Puzzle Image">
+      <div class="overlay-image-fade"></div>
+    </div>
+
+    
+    <div class="overlay-content">
+      <h2 id="overlay-title">Heroes’ Square</h2>
+
+      <p id="overlay-description">
+        Heroes’ Square hides stories of Hungary’s past. Explore its statues, monuments, and secrets, and put your wits to the test in a puzzle-filled adventure through history
+      </p>
+      <img src="media/english_flag.webp" alt="Heroes Square">
+      
+      <div class="overlay-meta">
+        <div class="meta-item">⚔️ <span id="overlay-difficulty">1/5</span></div>
+        <div class="meta-item">⏳ <span id="overlay-time">45 min</span></div>
+        <div class="meta-item">♿ <span id="overlay-access">Yes</span></div>
+      </div>
+
+      
+      <button class="start-button">
+        Begin the Quest – 5€
+      </button>
+
+      
+      <button class="close-button">Close</button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<div id="serverNotResponding_Screen" class="screen">
+  <h1>Server not responding, try again later or reload the page</h1>
+</div>
+
+
+<div id="welcome_Screen" class="screen active">
+  <h1>The Mysteries of Budapest</h1>
+  <p>Explore Budapest and uncover the secrets hidden within its history!</p>
+  <button onclick="go('mysteries_Screen')">Enter the Quest</button>
+  <button onclick="showMessage(`Embark on a thrilling adventure inspired by National Treasure with Nicholas Cage and The Da Vinci Code with Tom Hanks. Solve riddles, follow clues, explore Hungarian history, and uncover secrets that only the cleverest can reveal. Rewards await at the end.`)">What is this?</button>
+
+  <div class="falling-container" id="falling-container"></div>
+
+  <div>
+    <p>Resume with Secret Code:</p>
+    <input id="resume-code" placeholder="Enter your code">
+    <button onclick="resumePuzzle()">Resume</button>
+  </div>
+  <div class="contact-icon" onclick="showMessage('Contact us at: your@email.com')">
+    <img src="media/email.png" alt="Contact">
+  </div>
+</div>
+
+
+<div id="mysteries_Screen" class="screen">
+  <h2>Mysteries of Budapest</h2>
+
+  
+  <div class="card" onclick="openPuzzleOverlay({
+    title: 'Heroes’ Square',
+    description: 'Explore the statues, monuments, and secrets of Heroes’ Square, and put your wits to the test in a puzzle-filled adventure through history.',
+    difficulty: '3/5',
+    time: '90 min',
+    access: 'Yes',
+    img: 'media/heroes-square-card.jpg'
+  })">
+
+    <div class="card-image">
+      <img src="media/heroes-square-card.jpg" alt="Heroes Square">
+      <div class="card-overlay"></div>
+    </div>
+
+    <div class="card-content">
+      <img src="media/english_flag.webp" alt="Heroes Square">
+      <h3>Heroes’ Square</h3>
+      <p>Unravel the secrets of Budapest’s legendary square</p>
+
+      <div class="card-meta">
+        <div class="meta-item">
+          ⚔️ <span>3/5</span>
+        </div>
+        <div class="meta-item">
+          ⏳ <span>90 min</span>
+        </div>
+        <div class="meta-item">
+          ♿ <span>Yes</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <button id="goBackToWelcome" onclick="go('welcome_Screen')">Go back</button>
+</div>
+
+<!--#endregion GENERAL HTML-->
+<!--#region HSP HTML-->
+
+
+<div id="HSP_intro_Screen" class="screen">
+  <h2>Heroes’ Square</h2>
+  <p>Heroes’ Square is one of Budapest’s most important and iconic public spaces, located at the end of Andrássy Avenue next to City Park. It was created in 1896 to mark the thousandth anniversary of the Hungarian conquest of the Carpathian Basin and the foundation of the Hungarian state. </p>
+    <p></p>
+    <p>The square’s centerpiece is the Millennium Monument, featuring a 36‑metre high column topped by a statue of the Archangel Gabriel and surrounded by sculptures of important figures in Hungarian history. On either side, a semicircular colonnade holds further statues of kings and national leaders. </p>
+    <p></p>
+    <p>Heroes’ Square and Andrássy Avenue together are recognised as a UNESCO World Heritage Site for their cultural and historical significance. </p>
+  <div class="image-container">
+    <img src="media/heroes-square-aerial.jpg" alt="Heroes Square from above">
+  </div>
+  <button onclick="HSP_intro_Screen_Continue()">Continue</button>
+</div>
+
+
+<div id="HSP_xyzPuzzle_Screen" class="screen">
+  <p id="puzzle-text">📍 YX°30'Z2.3"N 19°0Y'40.0"E</p>
+
+  <label>Leaders of tribes who first arrived,
+         Their names and deeds have long survived.
+         On stone they now forever stay,
+         Count them all without delay.</label>
+         <p></p>
+  <input id="inputX" placeholder="Enter X">
+
+  <label>High above the square they stand,
+         Figures made by careful hand.
+         Some hold opposing ways of might,
+         Remove their number from the total, the rest is right. </label>
+         <p></p>
+  <input id="inputY" placeholder="Enter Y">
+
+  <label>In the square where heroes stand,
+         Use the name spoken in this land.
+         Not the English word you know,
+         But the local title that the signs show.
+         Count its letters carefully 
+         That number is the key.</label>
+         <p></p>
+  <input id="inputZ" placeholder="Enter Z">
+
+  <button onclick="HSP_xyzPuzzle_Screen_submitAnswer()">Continue</button>
+  <button onclick="HSP_xyzPuzzle_Screen_showHint()">Show Hint</button>
+  <button onclick="go('HSP_intro_Screen')">Go back</button>
+</div>
+
+
+<div id="HSP_xyzPuzzle_hintScreen" class="screen">
+  <h2>Hints</h2>
+  <p>X: Leaders of tribes who first arrived...count them all.</p>
+  <p>Y: Individual people atop the colonnades...remove the number of wrong ones.</p>
+  <p>Z: First word of the hungarian name of this square...how many letters?</p>
+  <button onclick="go('HSP_xyzPuzzle_Screen')">Close</button>
+</div>
+
+
+<div id="HSP_honfoglalas_Screen" class="screen">
+  <h2>The Honfoglalás</h2>
+  <p>Heroes’ Square in Budapest honors the leaders and legacy of Hungary. At its base stand the seven chieftains who led the Magyar (Hungarian) tribes during the Honfoglalás, the conquest of the Carpathian Basin in the late 9th century.</p> 
+  <p></p>
+  <p>Above them, the four statues atop the colonnades symbolize fundamental forces shaping society: War, Peace, Labour, Wealth, Knowledge and Glory.</p>
+  <p></p>
+  <p>The square's Hungarian name is "Hősök tere" which bears the same meaning as in English.</p>
+  <p></p>
+  <p>You know where to go next.</p>
+
+  
+  <p id="GPS">📍 47°30'52.3"N 19°04'40.0"E</p>
+  <button onclick="HSP_honfoglalas_Screen_Continue()">Continue</button>
+  <button onclick="go('HSP_xyzPuzzle_Screen')">Go back</button>
+</div>
+
+
+<div id="HSP_findStone_Screen" class="screen">
+  <h2>The One Eyed Watcher</h2>
+  <p>Among the countless stones,
+     one bears the mark of a cyclops.
+     It looks upward through stone,
+     yet sees nothing at all.</p>
+  <p>Find the watcher in the ground.
+     Stand with a foot on either side of its gaze.
+     Turn toward the trees beyond the square.
+     Now War shall be no more.</p>
+  <p>Only then are you where you must be.</p>
+  <button onclick="HSP_findStone_Screen_Continue()">Continue</button>
+  <button onclick="HSP_findStone_Screen_showHint()">Show Hint</button>
+  <button onclick="go('HSP_honfoglalas_Screen')">Go back</button>
+</div>
+
+
+<div id="HSP_findStone_hintScreen" class="screen">
+  <h2>Hint</h2>
+  <p>You are looking for a street stone with a hole in it.
+     Stand with one foot on each side of it,
+     and turn towards the park.</p>
+  <button onclick="go('HSP_findStone_Screen')">Close</button>
+</div>
+
+
+<div id="HSP_mapPuzzle_Screen" class="screen">
+  <h2>Follow the map</h2>
+  <p>Move northwest for eight measures,
+     Turn northeast for six,
+     Then once more northwest for five.
+     Pause, and face northeast again.</p>
+     <p></p>
+  <p>Continue forward as the tribes did when the horizon opened before them.
+     Two rivers will soon bar your passage.
+     They do not roar, nor do they flow,
+     yet they divide the ground like the Danube and the Tisza divides the land.
+     Cross them without hesitation,
+     for arrival only comes to those who dare the waters.</p>
+     <p></p>
+  <p>Beyond the crossing,
+     continue until you are greeted by 
+     The Raven. </p>
+  <div class="image-container">
+    <img src="media/themap.png" alt="themap">
+  </div>
+  <button onclick="HSP_mapPuzzle_Screen_Continue()">Continue</button>
+  <button onclick="go('HSP_findStone_Screen')">Go back</button>
+</div>
+
+
+<div id="HSP_matthiasGreet_Screen" class="screen">
+  <h2>Matthias Corvinus</h2>
+  <p>“Greetings traveler!”</p>
+  <p></p>
+  <p>You stand before me, I am frozen in stone, my reign eternal.
+     See how my hand rests upon power — yet power will not reveal the way.
+     Cast your gaze downward, where a building of my reign lies quiet in stone.</p>
+  <p></p>   
+  <p>Notice well, and speak what building you see.</p>
+  <input id="HSP_matthiasGreet_Screen_Input" placeholder="Enter your answer here">
+  <button onclick="HSP_matthiasGreet_Screen_submitAnswer()">Continue</button>
+  <button onclick="HSP_matthiasGreet_Screen_showHint()">Show Hint</button>
+  <button onclick="go('HSP_mapPuzzle_Screen')">Go back</button>
+</div>
+
+
+<div id="HSP_matthiasGreet_hintScreen" class="screen">
+  <h2>Hint</h2>
+  <p>Look at the building carved beneath the statue — its tall spire and roof show a sacred place in Buda</p>
+  <button onclick="go('HSP_matthiasGreet_Screen')">Close</button>
+</div>
+
+
+<div id="HSP_matthiasHistory_Screen" class="screen">
+  <h2>Matthias Corvinus</h2>
+  <p>Matthias Corvinus (1458–1490) was one of the most powerful and influential rulers of medieval Hungary. Crowned king at just 14 years old, he strengthened the kingdom through military reform, centralization of power, and an efficient tax system that allowed him to maintain a strong standing army known as the Black Army. </p>
+  <p></p>  
+  <p>A Renaissance ruler, Matthias supported scholars, artists, and architects, transforming Buda into a center of humanist culture in Central Europe. His famed library, the Bibliotheca Corviniana, was one of the largest and most important collections of books on the continent at the time.</p>
+  <p></p>
+  <p>Through military campaigns, he expanded Hungarian influence into Austria and parts of Bohemia, even ruling Vienna for a period. Though his empire weakened after his death, Matthias Corvinus remains a legendary figure in Hungarian history — remembered as a just king, a warrior, and a patron of learning.</p>
+  <p></p>
+  <p>The building on the copper relief is the Matthias Church, located in the heart of Buda, next to the Fisherman’s Bastion. It has been a site of coronations and historical events for centuries. Today, the church can be visited, and its halls and spires remain open to the public.</p>
+  <div class="image-container">
+    <img src="media/matthias-church.jpg" alt="Matthiaschurch">
+  </div>  
+  <button onclick="HSP_matthiasHistory_Screen_Continue()">Continue</button>
+  <button onclick="go('HSP_matthiasGreet_Screen')">Go back</button>
+</div>
+
+
+<div id="HSP_matthiasShadowRiddle_Screen" class="screen">
+  <h2>Matthias Corvinus</h2>
+  <p>“As we move from dusk to dawn on this square, for us heroes, each day is like all of history passing by. <br><br>
+     Find the man who wakes the earliest, when the hand reaches morning — and send him my regards.”
+  </p>
+
+  <input id="HSP_matthiasShadowRiddle_Screen_Input" placeholder="Enter his name here">
+  <button onclick="HSP_matthiasShadowRiddle_Screen_submitAnswer()">Continue</button>
+  <button onclick="HSP_matthiasShadowRiddle_Screen_showHint()">Show Hint</button>
+  <button onclick="go('HSP_matthiasHistory_Screen')">Go back</button>
+</div>
+
+
+<div id="HSP_matthiasShadowRiddle_hintScreen" class="screen">
+  <h2>Hint</h2>
+  <p>Look at the column. Who does its shadow fall on first in the morning?</p>
+  <button onclick="go('HSP_matthiasShadowRiddle_Screen')">Close</button>
+</div>
+
+
+<div id="HSP_szentIstvanHistory_Screen" class="screen">
+  <h2>Szent István</h2>
+  <p>“Greetings friend!”</p>
+  <p></p>
+  <p>I am Stephen I, the first king of Hungary. In the year 1000, I was crowned to unite the Magyar tribes under one Christian kingdom. I worked tirelessly to organize the state, establish churches and bishoprics, and introduce laws to guide my people. Through diplomacy and faith, I strengthened Hungary’s ties with Europe and sought to secure a lasting legacy for my descendants.</p> 
+  <p></p> 
+  <p>I have even heard from other travelers that they named the biggest church here in Budapest after me! What an honour! They even display my 1000 year old mummified right hand in there! </p>
+  <p></p>
+  <p>Ah, I see that Matthias sent you. There is no way for us to talk to each other since we are made of stone and he is too far away from me, so I am happy that you are here! But I wonder what he could want from me? Ah yes, of course, he wants me to guide you further. But...first..I am dying to know which country you come from, Budapest has evolved into such an international city!</p>
+  <div class="image-container">
+    <img src="media/szent-istvan.jpg" alt="szentistvan">
+  </div>
+  <input id="HSP_szentIstvanHistory_Screen_Input" placeholder="Enter your country here">
+  <button onclick="HSP_szentIstvanHistory_Screen_submitAnswer()">Continue</button>
+  <button onclick="go('HSP_matthiasShadowRiddle_Screen')">Go back</button>
+</div>
+
+
+<div id="HSP_szentIstvanRiddle_Screen" class="screen">
+  <h2>Szent István</h2>
+  <div class="centered-container">
+    <p id="titkos"><b>1: 5, 6, 8<br>
+     2:<br>
+     3: 1<br>
+     4: <br>
+     5: <br>
+     6: 4<br>
+     7: 9<br>
+     8: <br>
+     9:<br>
+    <br><br>
+     10: 5<br>
+     11:<br>
+     12:<br>
+     13:<br>
+     14: ú, 6</b></p>
+  </div>
+  <input id="HSP_szentIstvanRiddle_Screen_Input" placeholder="What am I seeking?">
+  <button onclick="HSP_szentIstvanRiddle_Screen_submitAnswer()">Continue</button>
+  <button onclick="HSP_szentIstvanRiddle_Screen_showHint()">Show Hint</button>
+  <button onclick="go('HSP_szentIstvanHistory_Screen')">Go back</button>
+</div>
+
+
+<div id="HSP_szentIstvanRiddle_hintScreen" class="screen">
+  <h2>Hint</h2>
+  <p>There are fourteen heroes, 1 to 14 from left to right. Read their names and count!</p>
+  <button onclick="go('HSP_szentIstvanRiddle_Screen')">Close</button>
+</div>
+
+
+<div id="HSP_depthOfWellRiddle_Screen" class="screen">
+  <h2>Szent Istvan</h2>
+  <p>“Yes, "Titkos kút" is right!<br><br>Go there and find out the depth!”</p>
+  <input id="HSP_depthOfWellRiddle_Screen_Input" placeholder="Enter the depth in meters">
+  <button onclick="HSP_depthOfWellRiddle_Screen_submitAnswer()">Continue</button>
+  <button onclick="HSP_depthOfWellRiddle_Screen_showHint()">Show Hint</button>
+  <button onclick="go('HSP_szentIstvanRiddle_Screen')">Go back</button>
+</div>
+
+
+<div id="HSP_depthOfWellRiddle_hintScreen" class="screen">
+  <h2>Hint</h2>
+  <p>Use all available tools...you have something in your hand...</p>
+  <button onclick="go('HSP_depthOfWellRiddle_Screen')">Close</button>
+</div>
+
+
+<div id="HSP_cenotaphGloriette_Screen" class="screen">
+  <h2>Cenotaph &amp; Gloriette</h2>
+  <p>You are standing at the very center of Hősök tere, before the Cenotaph of Heroes (Hősök emlékköve). A cenotaph is an empty tomb — a symbolic memorial honoring those who died, even though their remains are not buried here. This stone represents the nation’s fallen heroes and serves as a place of remembrance at the heart of the square.</p>
+  <p></p> 
+  <p>Before the Millennium Monument rose above you, this spot was marked by the Gloriette fountain, built in 1886 above an artesian well that brought thermal water to the surface. The structure celebrated this engineering achievement and stood here until the square was redesigned for the Millennium celebrations. It was later dismantled and rebuilt on Széchenyi Hill, where it still stands today as a lookout tower overlooking Budapest.</p>
+  <div class="image-container">
+    <img src="media/gloriette.jpg" alt="gloriette">
+  </div>
+  <button onclick="HSP_cenotaphGloriette_Screen_Continue()">Continue</button>
+  <button onclick="go('HSP_depthOfWellRiddle_Screen')">Go back</button>
+</div>
+
+
+<div id="HSP_copperPictureRiddle_Screen" class="screen">
+  <h2>Historical events</h2>
+  <p>Saving a Hungarian girl from a Cuman abductor: 7<br>
+     Leading a Crusade to the Holy land: 4<br>
+     p<br>
+     Hajdú soldiers defeat the Habsburg imperial forces: 12<br>
+     The Siege of Belgrade (1456): 9</p>
+  <input id="HSP_copperPictureRiddle_Screen_Input" placeholder="Enter answer">
+  <button onclick="HSP_copperPictureRiddle_Screen_submitAnswer()">Continue</button>
+  <button onclick="HSP_copperPictureRiddle_Screen_showHint()">Show Hint</button>
+  <button onclick="go('HSP_cenotaphGloriette_Screen')">Go back</button>
+</div>
+
+
+<div id="HSP_copperPictureRiddle_hintScreen" class="screen">
+  <h2>Hint</h2>
+  <p>A picture tells more than a thousand words.</p>
+  <button onclick="go('HSP_copperPictureRiddle_Screen')">Close</button>
+</div>
+
+
+<div id="HSP_arpadHistory_Screen" class="screen">
+  <h2>Árpád </h2>
+  <p>Árpád was the grand prince of the Hungarians at the end of the 9th century and is traditionally regarded as the founder of the Hungarian state. He led the Magyar tribes into the Carpathian Basin around 895–896 during the period known as the Hungarian Conquest. Under his leadership, the Magyars established permanent settlements in the region, laying the foundations of what would later become Hungary.<br><br>
+     Árpád stands prominently at the center of the Millennium Monument, symbolizing his central role in Hungarian history. Surrounding him are statues of the other six chieftains of the seven Magyar tribes who participated in the conquest: Előd, Ond, Kond, Tas, Huba, and Töhötöm. Together, they represent the unity and strength of the early Hungarian tribes and their lasting impact on the nation’s identity.<br><br>
+     Go meet him!
+  </p>
+  <div class="image-container">
+    <img src="media/arpad.jpg" alt="arpad">
+  </div>
+  <button onclick="HSP_arpadHistory_Screen_Continue()">Continue</button>
+  <button onclick="go('HSP_copperPictureRiddle_Screen')">Go back</button>
+</div>
+
+
+<div id="HSP_finalRiddle_Screen" class="screen">
+  <h2>Árpád</h2>
+  <p>”Greetings, traveler!”<br><br> You have reached the end of your journey, you just have to solve my final riddle and you will have discovered all the secrets of this historical place. Listen carefully.<br><br>
+     Become Turul and watch down on us,<br>
+     when the day is giving life from the southwest,
+     and darkness rules towards the opposite, <br>
+     a weapon of my time will be revealed,
+     by the tallest’s darkness,
+     and by the two homes of the heroes,<br>
+     its English name will be the answer.</p>
+  <input id="HSP_finalRiddle_Screen_Input" placeholder="Enter answer">
+  <button onclick="HSP_finalRiddle_Screen_submitAnswer()">Continue</button>
+  <button onclick="HSP_finalRiddle_Screen_showHint()">Show Hint</button>
+  <button onclick="go('HSP_arpadHistory_Screen')">Go back</button>
+</div>
+
+
+<div id="HSP_finalRiddle_hintScreen" class="screen">
+  <h2>Hint</h2>
+  <p>Look down on the square from the air. You know how. The colonnades and the shadow of the great column at the right hour will form the weapon you are looking for.
+  </p>
+  <button onclick="go('HSP_finalRiddle_Screen')">Close</button>
+</div>
+
+
+<div id="HSP_winning_Screen" class="screen">
+  <h2>Great Success</h2>
+  <p>“The bow and arrow were our main weapons. On horseback, we could strike from a distance, move quickly, and vanish before the enemy could respond. It allowed us to fight larger armies and take these lands. Our conquest depended on the horse and the bow.
+     <br><br>Well done! You have solved all the riddles of the Heroes’ Square. Go in peace and enjoy these discounts I give you.“</p>
+  <button onclick="window.open(' https://www.minicards.hu/en/cards/', '_blank')">Discounts</button>
+  <button onclick="HSP_winning_Screen_Continue()">Back to first page</button>
+  <button onclick="go('HSP_finalRiddle_Screen')">Go back</button>
+
+  <div class="feedback-box">
+  <h3>Leave your feedback</h3>
+
+  <form action="https://formsubmit.co/YOUR_EMAIL@gmail.com" method="POST">
+    
+    <textarea name="message" placeholder="What did you think of the adventure?" required=""></textarea>
+
+    
+    <input type="hidden" name="_subject" value="New Puzzle Feedback!">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" value="">
+
+    <button type="submit" class="button-primary">Send Feedback</button>
+  </form>
+</div>
+</div>
+<!--#endregion HSP HTML-->
+
+<script src="index-obfuscated.js"></script>
+
+</body></html>
