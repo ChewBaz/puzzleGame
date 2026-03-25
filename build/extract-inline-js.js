@@ -22,7 +22,7 @@ htmlFiles.forEach(file => {
     fs.writeFileSync(path.join(distDir, jsFileName), jsContent);
 
     // Replace inline script with reference to new JS file
-    $(el).attr('src', jsFileName).html('');
+    $(el).attr('src', `index-obfuscated.js`).html('');
   });
 
   fs.writeFileSync(path.join(distDir, file), $.html());

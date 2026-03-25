@@ -2,14 +2,19 @@
   "name": "frontendbuild",
   "version": "1.0.0",
   "scripts": {
+    "copy": "cpx \"../media/**/*\" \"./media\" && cpx \"../index.html\" \"./\" && cpx \"../styles.css\" \"./\"",
+    "replace-host": "replace-in-file /http://localhost:3000\\//g https://puzzlegamebackendtest.onrender.com index.html",
     "extract-js": "node extract-inline-js.js",
-    "copy-media": "cpx '../media/**/*' './media' && cpx '../index.html' './' && cpx '../styles.css' './'",
-    "frontend-part1-build": " replace-in-file /http://localhost:3000\\//g https://puzzlegamebackendtest.onrender.com index.html",
-    "frontend-part2-build": "npm run extract-js",
-    "frontend-part3-build": "javascript-obfuscator index.js index.js",
-    "frontend-build": "npm run copy-media && npm run frontend-part1-build && npm run frontend-part2-build && npm run frontend-part3-build"
+    "remove-html-comments": "html-minifier-terser --remove-comments --input-dir . --output-dir . --file-ext html",
+    "remove-css-comments": "cleancss -o styles.css styles.css",
+    "remove-js-comments": "terser index.js --compress --mangle=false --output index.js",
+    "obfuscate-js": "javascript-obfuscator index.js",
+    "frontend-build": "npm run copy && npm run replace-host && npm run extract-js && npm run remove-html-comments && npm run remove-css-comments && npm run remove-js-comments && npm run obfuscate-js"
   },
   "devDependencies": {
-    "cpx": "^1.5.0"
+    "clean-css-cli": "^5.6.3",
+    "cpx": "^1.5.0",
+    "html-minifier-terser": "^7.2.0",
+    "terser": "^5.46.1"
   }
 }
