@@ -7,7 +7,7 @@
     "extract-js": "node extract-inline-js.js",
     "remove-html-comments": "html-minifier-terser --remove-comments --input-dir . --output-dir . --file-ext html",
     "remove-css-comments": "cleancss -o styles.css styles.css",
-    "remove-js-comments": "terser index.js --compress --mangle=false --output index.js",
+    "remove-js-comments": "terser index.js --format comments=false --output index.js",
     "obfuscate-js": "javascript-obfuscator index.js",
     "frontend-build": "npm run copy && npm run replace-host && npm run extract-js && npm run remove-html-comments && npm run remove-css-comments && npm run remove-js-comments && npm run obfuscate-js"
   },
