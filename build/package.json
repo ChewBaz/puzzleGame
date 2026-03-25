@@ -9,6 +9,7 @@
     "remove-css-comments": "cleancss -o styles.css styles.css",
     "remove-js-comments": "terser index.js --format comments=false --output index.js",
     "obfuscate-js": "javascript-obfuscator index.js",
+    "delete-js": "shx rm index.js",
     "frontend-build": "npm run copy && npm run replace-host && npm run extract-js && npm run remove-html-comments && npm run remove-css-comments && npm run remove-js-comments && npm run obfuscate-js"
   },
   "devDependencies": {
