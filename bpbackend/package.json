@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "backend-build": "replace-in-file \"const PORT = 3000;\" \"const PORT = process.env.PORT;\" server.js && replace-in-file \"app.use(cors());\" \"app.use(cors({origin: \\\"https://puzzlegame-iqmm.onrender.com\\\"}));\" server.js"
   },
   "keywords": [],
   "author": "",
@@ -16,5 +17,8 @@
     "sqlite3": "^5.1.7",
     "winston": "^3.19.0",
     "winston-daily-rotate-file": "^5.0.0"
+  },
+  "devDependencies": {
+    "replace-in-file": "^8.4.0"
   }
 }
