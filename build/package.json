@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "scripts": {
     "copy": "cpx \"../media/**/*\" \"./media\" && cpx \"../index.html\" \"./\" && cpx \"../styles.css\" \"./\"",
-    "replace-host": "replace-in-file /http://localhost:3000\\//g https://puzzlegamebackendtest.onrender.com index.html",
+    "replace-host": "replace-in-file /http://localhost:3000/g https://puzzlegamebackendtest.onrender.com index.html",
     "extract-js": "node extract-inline-js.js",
     "remove-html-comments": "html-minifier-terser --remove-comments --input-dir . --output-dir . --file-ext html",
     "remove-css-comments": "cleancss -o styles.css styles.css",
