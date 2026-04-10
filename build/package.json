@@ -5,7 +5,7 @@
     "copy": "cpx \"../media/**/*\" \"./media\" && cpx \"../index.html\" \"./\" && cpx \"../styles.css\" \"./\"",
     "replace-host": "replace-in-file /http://localhost:3000/g https://puzzlegamebackendtest.onrender.com index.html",
     "extract-js": "node extract-inline-js.js",
-    "remove-html-comments": "html-minifier-terser --remove-comments --input-dir . --output-dir . --file-ext html",
+    "remove-html-comments": "html-minifier-terser index.html --remove-comments --ignore-custom-comments \"^$\" -o index.html",
     "remove-css-comments": "cleancss -o styles.css styles.css",
     "remove-js-comments": "terser index.js --format comments=false --output index.js",
     "obfuscate-js": "javascript-obfuscator index.js",
