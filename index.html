@@ -61,7 +61,7 @@ input{padding:10px; width:100%; margin-bottom:10px;}
 
       <!-- CTA Button -->
       <button class="start-button">
-        Begin the Quest – 5€
+        Begin the Quest <!--– 5€-->
       </button>
 
       <!-- Close -->
@@ -83,7 +83,8 @@ input{padding:10px; width:100%; margin-bottom:10px;}
   <h1>The Mysteries of Budapest</h1>
   <p>Explore Budapest and uncover the secrets hidden within its history!</p>
   <button onclick="go('mysteries_Screen')">Enter the Quest</button>
-  <button onclick="showMessage(`Embark on a thrilling adventure inspired by National Treasure with Nicholas Cage and The Da Vinci Code with Tom Hanks. Solve riddles, follow clues, explore Hungarian history, and uncover secrets that only the cleverest can reveal. Rewards await at the end.`)">What is this?</button>
+  
+  <button onclick="showMessage(`Embark on a thrilling adventure inspired by National Treasure with Nicholas Cage and The Da Vinci Code with Tom Hanks.<p></p> Solve riddles, follow clues, explore Hungarian history, and uncover secrets that only the cleverest can reveal.<p></p> Rewards await at the end.`)">What is this?</button>
 
   <div class="falling-container" id="falling-container"></div>
 
@@ -598,7 +599,7 @@ function showMessage(msg, callback) {
   const overlay = document.getElementById("messageOverlay");
   const text = document.getElementById("overlayMessage");
 
-  text.textContent = msg;       // set the message
+  text.innerHTML = msg;       // set the message
   overlay.style.display = "flex";  // show modal
 
   overlayCallback = callback;   // store the callback
