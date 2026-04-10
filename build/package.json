@@ -2,7 +2,7 @@
   "name": "frontendbuild",
   "version": "1.0.0",
   "scripts": {
-    "copy": "cpx \"../media/**/*\" \"./media\" && cpx \"../index.html\" \"./\" && cpx \"../styles.css\" \"./\"",
+    "copy": "cpx \"../index.html\" \"./\" && cpx \"../styles.css\" \"./\"",
     "replace-host": "replace-in-file /http://localhost:3000/g https://puzzlegamebackendtest.onrender.com index.html",
     "extract-js": "node extract-inline-js.js",
     "remove-html-comments": "html-minifier-terser index.html --remove-comments --ignore-custom-comments \"^$\" -o index.html",

@@ -4,14 +4,15 @@
 <head>
 <meta property="og:title" content="The Mysteries of Budapest">
 <meta property="og:description" content="A thrilling riddle game that takes you through the secrets of Budapest">
-<meta property="og:image" content="https://mysteriesofbudapest.com/media/mysteriesofbudapest.png">
+<meta property="og:image" content="https://cdn.mysteriesofbudapest.com/mysteriesofbudapest.png">
 <meta property="og:url" content="https://mysteriesofbudapest.com/">
 <meta property="og:type" content="website">
 <meta charset="UTF-8">
 <!--<meta name="viewport" content="width=device-width, initial-scale=1.0">-->
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Heroes' Square Puzzle</title>
+<title>The Mysteries of Budapest</title>
 <link rel="stylesheet" href="styles.css">
+<link rel="icon" href="https://cdn.mysteriesofbudapest.com/favicon.png" type="image/png"> <!--favicon-->
 <!--<style>
 body { margin:0; font-family: serif; background:#f5f0e6; color:#2b2418; }
 .screen { display:none; padding:20px; max-width:700px; margin:auto; }
@@ -56,7 +57,7 @@ input{padding:10px; width:100%; margin-bottom:10px;}
       <p id="overlay-description">
         Heroes’ Square hides stories of Hungary’s past. Explore its statues, monuments, and secrets, and put your wits to the test in a puzzle-filled adventure through history
       </p>
-      <img src="media/english_flag.webp" alt="Heroes Square">
+      <img src="https://cdn.mysteriesofbudapest.com/english_flag.webp" alt="Heroes Square">
       <!-- Meta Info -->
       <div class="overlay-meta">
         <div class="meta-item">⚔️ <span id="overlay-difficulty">1/5</span></div>
@@ -99,7 +100,7 @@ input{padding:10px; width:100%; margin-bottom:10px;}
     <button onclick="resumePuzzle()">Resume</button>
   </div>
   <div class="contact-icon" onclick="showMessage('Contact us at: contact@mysteriesofbudapest.com')">
-    <img src="media/email.png" alt="Contact">
+    <img src="https://cdn.mysteriesofbudapest.com/email.png" alt="Contact">
   </div>
 </div>
 
@@ -119,16 +120,16 @@ input{padding:10px; width:100%; margin-bottom:10px;}
     difficulty: '3/5',
     time: '90 min',
     access: 'Yes',
-    img: 'media/heroes-square-card.jpg'
+    img: 'https://cdn.mysteriesofbudapest.com/heroes-square-card.jpg'
   })">
 
     <div class="card-image">
-      <img src="media/heroes-square-card.jpg" alt="Heroes Square">
+      <img src="https://cdn.mysteriesofbudapest.com/heroes-square-card.jpg" alt="Heroes Square">
       <div class="card-overlay"></div>
     </div>
 
     <div class="card-content">
-      <img src="media/english_flag.webp" alt="Heroes Square">
+      <img src="https://cdn.mysteriesofbudapest.com/english_flag.webp" alt="Heroes Square">
       <h3>Heroes’ Square</h3>
       <p>Unravel the secrets of Budapest’s legendary square</p>
 
@@ -161,7 +162,7 @@ input{padding:10px; width:100%; margin-bottom:10px;}
     <p></p>
     <p>Heroes’ Square and Andrássy Avenue together are recognised as a UNESCO World Heritage Site for their cultural and historical significance. </p>
   <div class="image-container">
-    <img src="media/heroes-square-aerial.jpg" alt="Heroes Square from above">
+    <img src="https://cdn.mysteriesofbudapest.com/heroes-square-aerial.jpg" alt="Heroes Square from above">
   </div>
   <button onclick="HSP_intro_Screen_Continue()">Continue</button>
 </div>
@@ -269,7 +270,7 @@ input{padding:10px; width:100%; margin-bottom:10px;}
      continue until you are greeted by 
      The Raven. </p>
   <div class="image-container">
-    <img src="media/themap.png" alt="themap">
+    <img src="https://cdn.mysteriesofbudapest.com/themap.png" alt="themap">
   </div>
   <button onclick="HSP_mapPuzzle_Screen_Continue()">Continue</button>
   <button onclick="go('HSP_findStone_Screen')">Go back</button>
@@ -309,7 +310,7 @@ input{padding:10px; width:100%; margin-bottom:10px;}
   <p></p>
   <p>The building on the copper relief is the Matthias Church, located in the heart of Buda, next to the Fisherman’s Bastion. It has been a site of coronations and historical events for centuries. Today, the church can be visited, and its halls and spires remain open to the public.</p>
   <div class="image-container">
-    <img src="media/matthias-church.jpg" alt="Matthiaschurch">
+    <img src="https://cdn.mysteriesofbudapest.com/matthias-church.jpg" alt="Matthiaschurch">
   </div>  
   <button onclick="HSP_matthiasHistory_Screen_Continue()">Continue</button>
   <button onclick="go('HSP_matthiasGreet_Screen')">Go back</button>
@@ -346,7 +347,7 @@ input{padding:10px; width:100%; margin-bottom:10px;}
   <p></p>
   <p>Ah, I see that Matthias sent you. There is no way for us to talk to each other since we are made of stone and he is too far away from me, so I am happy that you are here! But I wonder what he could want from me? Ah yes, of course, he wants me to guide you further. But...first..I am dying to know which country you come from, Budapest has evolved into such an international city!</p>
   <div class="image-container">
-    <img src="media/szent-istvan.jpg" alt="szentistvan">
+    <img src="https://cdn.mysteriesofbudapest.com/szent-istvan.jpg" alt="szentistvan">
   </div>
   <input id="HSP_szentIstvanHistory_Screen_Input" placeholder="Enter your country here">
   <button onclick="HSP_szentIstvanHistory_Screen_submitAnswer()">Continue</button>
@@ -410,7 +411,7 @@ input{padding:10px; width:100%; margin-bottom:10px;}
   <p></p> 
   <p>Before the Millennium Monument rose above you, this spot was marked by the Gloriette fountain, built in 1886 above an artesian well that brought thermal water to the surface. The structure celebrated this engineering achievement and stood here until the square was redesigned for the Millennium celebrations. It was later dismantled and rebuilt on Széchenyi Hill, where it still stands today as a lookout tower overlooking Budapest.</p>
   <div class="image-container">
-    <img src="media/gloriette.jpg" alt="gloriette">
+    <img src="https://cdn.mysteriesofbudapest.com/gloriette.jpg" alt="gloriette">
   </div>
   <button onclick="HSP_cenotaphGloriette_Screen_Continue()">Continue</button>
   <button onclick="go('HSP_depthOfWellRiddle_Screen')">Go back</button>
@@ -445,7 +446,7 @@ input{padding:10px; width:100%; margin-bottom:10px;}
      Go meet him!
   </p>
   <div class="image-container">
-    <img src="media/arpad.jpg" alt="arpad">
+    <img src="https://cdn.mysteriesofbudapest.com/arpad.jpg" alt="arpad">
   </div>
   <button onclick="HSP_arpadHistory_Screen_Continue()">Continue</button>
   <button onclick="go('HSP_copperPictureRiddle_Screen')">Go back</button>
@@ -495,7 +496,7 @@ input{padding:10px; width:100%; margin-bottom:10px;}
     <!-- optional hidden stuff -->
     <input type="hidden" name="_subject" value="New Puzzle Feedback!">
     <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="_next" value="">
+    <input type="hidden" name="_next" value="https://mysteriesofbudapest.com/">
 
     <button type="submit" class="button-primary">Send Feedback</button>
   </form>
@@ -512,10 +513,10 @@ const container = document.getElementById("falling-container");
 
 // your images (reuse same ones or add more)
 const images = [
-  "media/crown.png",
-  "media/langos.png",
-  "media/langos.png",
-  "media/crown.png"
+  "https://cdn.mysteriesofbudapest.com/crown.png",
+  "https://cdn.mysteriesofbudapest.com/langos.png",
+  "https://cdn.mysteriesofbudapest.com/langos.png",
+  "https://cdn.mysteriesofbudapest.com/crown.png"
 ];
 
 // how many particles at once
