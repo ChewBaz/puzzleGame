@@ -426,7 +426,7 @@ input:focus {
   pointer-events: none;
   overflow: hidden;
   z-index: -1;
-  transform: translateZ(0);
+  /*transform: translateZ(0); this is becuase falling objects are behind on my iphone but not on android/computer, but didnt fix it*/
 }
 
 .falling {

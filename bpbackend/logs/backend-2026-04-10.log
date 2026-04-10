@@ -9,3 +9,71 @@
 [36m11:17:25 [GAME]  [UPDATE STEP]       player=251223   stepDB=2
 [36m11:17:28 [GAME]  [UPDATE STEP]       player=251223   stepDB=3
 [36m11:17:30 [GAME]  [UPDATE STEP]       player=251223   stepDB=4
+[35m12:12:51 [SYSTEM][CLEANUP]           Checking for players older than 1775815911 (30 days ago)
+[35m12:12:51 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m12:12:51 [SYSTEM][CLEANUP]           Found 2 old players:
+[35m12:12:51 [SYSTEM][CLEANUP]             - playerId=308393, timestamp=1774356009
+[35m12:12:51 [SYSTEM][CLEANUP]             - playerId=251223, timestamp=1775812610
+[35m12:12:51 [SYSTEM][CLEANUP]           Successfully removed 2 old players
+[36m12:14:50 [GAME]  [START]             player=675910   step=0, timestamp=1775816090
+[35m12:16:11 [SYSTEM][CLEANUP]           Checking for players older than 1775816111 (30 days ago)
+[35m12:16:11 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m12:16:11 [SYSTEM][CLEANUP]           Found 1 old players:
+[35m12:16:11 [SYSTEM][CLEANUP]             - playerId=675910, timestamp=1775816090
+[35m12:16:11 [SYSTEM][CLEANUP]           Successfully removed 1 old players
+[35m12:17:13 [SYSTEM][CLEANUP]           Checking for players older than 1775816173 (30 days ago)
+[35m12:17:13 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m12:17:13 [SYSTEM][CLEANUP]           No old players to remove
+[35m12:17:13 [SYSTEM][CLEANUP]           Checking for players older than 1775816173 (30 days ago)
+[35m12:17:13 [SYSTEM][CLEANUP]           No old players to remove
+[35m12:17:13 [SYSTEM][CLEANUP]           Checking for players older than 1775816173 (30 days ago)
+[35m12:17:13 [SYSTEM][CLEANUP]           No old players to remove
+[35m12:17:13 [SYSTEM][CLEANUP]           Checking for players older than 1775816173 (30 days ago)
+[35m12:17:13 [SYSTEM][CLEANUP]           No old players to remove
+[35m12:17:13 [SYSTEM][CLEANUP]           Checking for players older than 1775816173 (30 days ago)
+[35m12:17:13 [SYSTEM][CLEANUP]           No old players to remove
+[35m12:17:13 [SYSTEM][CLEANUP]           Checking for players older than 1775816173 (30 days ago)
+[35m12:17:13 [SYSTEM][CLEANUP]           No old players to remove
+[35m12:17:13 [SYSTEM][CLEANUP]           Checking for players older than 1775816173 (30 days ago)
+[35m12:17:13 [SYSTEM][CLEANUP]           No old players to remove
+[35m12:17:14 [SYSTEM][CLEANUP]           Checking for players older than 1775816174 (30 days ago)
+[35m12:17:14 [SYSTEM][CLEANUP]           No old players to remove
+[35m12:17:14 [SYSTEM][CLEANUP]           Checking for players older than 1775816174 (30 days ago)
+[35m12:17:14 [SYSTEM][CLEANUP]           No old players to remove
+[35m12:17:14 [SYSTEM][CLEANUP]           Checking for players older than 1775816174 (30 days ago)
+[35m12:17:14 [SYSTEM][CLEANUP]           No old players to remove
+[35m12:17:14 [SYSTEM][CLEANUP]           Checking for players older than 1775816174 (30 days ago)
+[35m12:17:14 [SYSTEM][CLEANUP]           No old players to remove
+[35m12:17:14 [SYSTEM][CLEANUP]           Checking for players older than 1775816174 (30 days ago)
+[35m12:17:14 [SYSTEM][CLEANUP]           No old players to remove
+[35m12:17:14 [SYSTEM][CLEANUP]           Checking for players older than 1775816174 (30 days ago)
+[35m12:17:14 [SYSTEM][CLEANUP]           No old players to remove
+[35m12:17:14 [SYSTEM][CLEANUP]           Checking for players older than 1775816174 (30 days ago)
+[35m12:17:14 [SYSTEM][CLEANUP]           No old players to remove
+[35m12:17:14 [SYSTEM][CLEANUP]           Checking for players older than 1775816174 (30 days ago)
+[35m12:17:14 [SYSTEM][CLEANUP]           No old players to remove
+[35m12:17:15 [SYSTEM][CLEANUP]           Checking for players older than 1775816175 (30 days ago)
+[35m12:17:15 [SYSTEM][CLEANUP]           No old players to remove
+[35m12:17:15 [SYSTEM][CLEANUP]           Checking for players older than 1775816175 (30 days ago)
+[35m12:17:15 [SYSTEM][CLEANUP]           No old players to remove
+[35m12:17:15 [SYSTEM][CLEANUP]           Checking for players older than 1775816175 (30 days ago)
+[35m12:17:15 [SYSTEM][CLEANUP]           No old players to remove
+[35m12:17:15 [SYSTEM][CLEANUP]           Checking for players older than 1775816175 (30 days ago)
+[35m12:17:15 [SYSTEM][CLEANUP]           No old players to remove
+[35m12:17:41 [SYSTEM][CLEANUP]           Checking for players older than 1775816201 (30 days ago)
+[35m12:17:41 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m12:17:41 [SYSTEM][CLEANUP]           No old players to remove
+[35m12:17:47 [SYSTEM][PING]              SOMEONE HAS PINGED THE SERVER
+[36m12:17:50 [GAME]  [START]             player=438383   step=0, timestamp=1775816270
+[35m12:19:41 [SYSTEM][CLEANUP]           Checking for players older than 1775816321 (30 days ago)
+[35m12:19:41 [SYSTEM][CLEANUP]           Found 1 old players:
+[35m12:19:41 [SYSTEM][CLEANUP]             - playerId=438383, timestamp=1775816270
+[35m12:19:41 [SYSTEM][CLEANUP]           Successfully removed 1 old players
+[35m12:20:46 [SYSTEM][CLEANUP]           Checking for players older than 1773224446 (30 days ago)
+[35m12:20:46 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m12:20:46 [SYSTEM][CLEANUP]           No old players to remove
+[35m12:26:00 [SYSTEM][CLEANUP]           Checking for players older than 1773224760 (30 days ago)
+[35m12:26:00 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m12:26:00 [SYSTEM][CLEANUP]           No old players to remove
+[35m12:26:11 [SYSTEM][PING]              SOMEONE HAS PINGED THE SERVER
+[32m12:26:11 [SYSTEM][NEW VISITOR]       TOTAL VISITORS: 1
