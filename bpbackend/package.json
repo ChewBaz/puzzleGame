@@ -4,7 +4,7 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "backend-build": "replace-in-file \"const PORT = 3000;\" \"const PORT = process.env.PORT;\" server.js && replace-in-file \"app.use(cors());\" \"app.use(cors({origin: \\\"https://puzzlegame-iqmm.onrender.com\\\"}));\" server.js && replace-in-file ./players.db /data/players.db server.js"
+    "backend-build": "replace-in-file \"const PORT = 3000;\" \"const PORT = process.env.PORT;\" server.js && replace-in-file \"app.use(cors());\" \"app.use(cors({origin: \\\"https://mysteriesofbudapest.com\\\"}));\" server.js && replace-in-file ./players.db /data/players.db server.js"
   },
   "keywords": [],
   "author": "",
