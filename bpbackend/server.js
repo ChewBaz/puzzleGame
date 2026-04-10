@@ -4,11 +4,11 @@ const cors = require("cors");
 const rateLimit = require("express-rate-limit");
 const { ERROR } = require("sqlite3");
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT;
 const winston = require('winston');
 const path = require('path');
 
-app.use(cors());
+app.use(cors({origin: "https://mysteriesofbudapest.com"}));
 app.use(express.json());
 
 //Protection against server getting overloaded by to many requests 
@@ -22,7 +22,7 @@ app.use(limiter);
 //#endregion BACKBONE JS
 //#region DB INIT JS
 const sqlite3 = require("sqlite3").verbose();
-const db = new sqlite3.Database("./players.db");
+const db = new sqlite3.Database("/data/players.db");
 
 db.run(`
   CREATE TABLE IF NOT EXISTS players (
