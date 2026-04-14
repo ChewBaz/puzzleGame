@@ -630,7 +630,14 @@ function go(id){
   window.scrollTo(0, 0);
 }
 
+function startVisitTimer() { //Guarding against bots that trigger unique user count
+  setTimeout(() => {
+    countVisit();
+  }, 1000);
+}
+
 function countVisit() {
+  
   if (!localStorage.getItem("visited")) {
     localStorage.setItem("visited", "true");
     fetch("http://localhost:3000/visit", {
@@ -649,7 +656,7 @@ async function checkServerAlive() {
     });
 
     if (!res.ok) throw new Error();
-    countVisit();
+    startVisitCounter();
   } catch {
     go("serverNotResponding_Screen");
   }
