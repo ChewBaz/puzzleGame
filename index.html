@@ -633,7 +633,7 @@ function go(id){
 function startVisitTimer() { //Guarding against bots that trigger unique user count
   setTimeout(() => {
     countVisit();
-  }, 1000);
+  }, 500);
 }
 
 function countVisit() {
@@ -645,6 +645,7 @@ function countVisit() {
     });
   }
 }
+window.addEventListener("load", startVisitTimer);
 
 async function checkServerAlive() {
   try {
@@ -656,7 +657,6 @@ async function checkServerAlive() {
     });
 
     if (!res.ok) throw new Error();
-    startVisitCounter();
   } catch {
     go("serverNotResponding_Screen");
   }
