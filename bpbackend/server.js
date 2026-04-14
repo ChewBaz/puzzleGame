@@ -87,7 +87,10 @@ const colors = {
 function log(sysOrGame, type, paint, playerNr, message, ...args) {
 
   let color = colors.white;
-  const time = new Date().toLocaleTimeString('en-GB', { hour12: false });
+  const time = new Date().toLocaleTimeString('en-GB', { 
+    hour12: false, 
+    timeZone: 'Europe/Budapest'
+  });
 
   if (sysOrGame === "SYSTEM"){
     const tagMain = "[SYSTEM]".padEnd(8);
