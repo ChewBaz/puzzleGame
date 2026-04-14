@@ -656,10 +656,10 @@ async function checkServerAlive() {
     });
 
     if (!res.ok) throw new Error();
-    startVisitCounter();
   } catch {
     go("serverNotResponding_Screen");
   }
+  startVisitCounter();
 }
 
 window.addEventListener("load", checkServerAlive);
