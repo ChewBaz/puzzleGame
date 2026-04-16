@@ -16,7 +16,7 @@ htmlFiles.forEach(file => {
 
   const $ = cheerio.load(html);
 
-  $('script:not([src])').each((i, el) => {
+  $('script:not([src]):not([data-keep-inline])').each((i, el) => {
     const jsContent = $(el).html();
     const jsFileName = file.replace('.html', `.js`); //.inline${i}.js
     fs.writeFileSync(path.join(distDir, jsFileName), jsContent);
