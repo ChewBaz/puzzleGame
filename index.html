@@ -663,6 +663,14 @@ function countVisit(typeOfAction) {
   }
 }
 //window.addEventListener("scroll", countVisit("Scroll")); doesnt work atm cause page instatly scrolls upon load
+window.addEventListener("scroll", () => {
+  if (!firstScrollIgnored) {
+    firstScrollIgnored = true;
+    return;
+  }
+
+  countVisit("Scroll");
+});
 
 async function checkServerAlive() {
   try {
