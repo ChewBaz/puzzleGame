@@ -1,0 +1,478 @@
+[35m17:19:54 [SYSTEM][CLEANUP]           Checking for players older than 1773847194 (30 days ago)
+[35m17:19:54 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m17:19:54 [SYSTEM][CLEANUP]           No old players to remove
+[35m17:19:58 [SYSTEM][PING]              SOMEONE HAS PINGED THE SERVER
+[35m17:21:01 [SYSTEM][CLEANUP]           Checking for players older than 1773847261 (30 days ago)
+[35m17:21:01 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m17:21:01 [SYSTEM][CLEANUP]           No old players to remove
+[35m17:21:05 [SYSTEM][PING]              SOMEONE HAS PINGED THE SERVER
+[35m17:21:05 [SYSTEM][PING]              [object Object]
+[35m17:22:38 [SYSTEM][CLEANUP]           Checking for players older than 1773847358 (30 days ago)
+[35m17:22:38 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m17:22:38 [SYSTEM][CLEANUP]           No old players to remove
+[35m17:22:41 [SYSTEM][PING]              SOMEONE HAS PINGED THE SERVER
+[35m17:22:41 [SYSTEM][PING]              {
+  "host": "localhost:3000",
+  "connection": "keep-alive",
+  "sec-ch-ua-platform": "\"Windows\"",
+  "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36",
+  "sec-ch-ua": "\"Chromium\";v=\"146\", \"Not-A.Brand\";v=\"24\", \"Google Chrome\";v=\"146\"",
+  "sec-ch-ua-mobile": "?0",
+  "accept": "*/*",
+  "origin": "null",
+  "sec-fetch-site": "cross-site",
+  "sec-fetch-mode": "cors",
+  "sec-fetch-dest": "empty",
+  "accept-encoding": "gzip, deflate, br, zstd",
+  "accept-language": "sv-SE,sv;q=0.9,en-US;q=0.8,en;q=0.7",
+  "if-none-match": "W/\"2-nOO9QiTIwXgNtWtBJezz8kv3SLc\""
+}
+[35m17:28:44 [SYSTEM][CLEANUP]           Checking for players older than 1773847724 (30 days ago)
+[35m17:28:44 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m17:28:44 [SYSTEM][CLEANUP]           No old players to remove
+[35m17:28:49 [SYSTEM][PING]              SOMEONE HAS PINGED THE SERVER
+[35m17:28:49 [SYSTEM][PING]              {
+  "ip": "::1",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36",
+  "language": "sv-SE,sv;q=0.9,en-US;q=0.8,en;q=0.7",
+  "method": "GET",
+  "path": "/ping"
+}
+[35m17:31:17 [SYSTEM][CLEANUP]           Checking for players older than 1773847877 (30 days ago)
+[35m17:31:17 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m17:31:17 [SYSTEM][CLEANUP]           No old players to remove
+[35m17:31:20 [SYSTEM][PING]              SOMEONE HAS PINGED THE SERVER
+[35m17:31:20 [SYSTEM][PING]              {
+  "ip": "::1",
+  "hdrs": {
+    "host": "localhost:3000",
+    "connection": "keep-alive",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36",
+    "sec-ch-ua": "\"Chromium\";v=\"146\", \"Not-A.Brand\";v=\"24\", \"Google Chrome\";v=\"146\"",
+    "sec-ch-ua-mobile": "?0",
+    "accept": "*/*",
+    "origin": "null",
+    "sec-fetch-site": "cross-site",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-dest": "empty",
+    "accept-encoding": "gzip, deflate, br, zstd",
+    "accept-language": "sv-SE,sv;q=0.9,en-US;q=0.8,en;q=0.7",
+    "if-none-match": "W/\"2-nOO9QiTIwXgNtWtBJezz8kv3SLc\""
+  },
+  "method": "GET",
+  "path": "/ping"
+}
+[35m17:32:16 [SYSTEM][CLEANUP]           Checking for players older than 1773847936 (30 days ago)
+[35m17:32:16 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m17:32:16 [SYSTEM][CLEANUP]           No old players to remove
+[35m17:32:18 [SYSTEM][PING]              SOMEONE HAS PINGED THE SERVER
+[35m17:32:18 [SYSTEM][PING]              {
+  "ip": "::1",
+  "method": "GET",
+  "path": "/ping",
+  "headers": {
+    "host": "localhost:3000",
+    "connection": "keep-alive",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36",
+    "sec-ch-ua": "\"Chromium\";v=\"146\", \"Not-A.Brand\";v=\"24\", \"Google Chrome\";v=\"146\"",
+    "sec-ch-ua-mobile": "?0",
+    "accept": "*/*",
+    "origin": "null",
+    "sec-fetch-site": "cross-site",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-dest": "empty",
+    "accept-encoding": "gzip, deflate, br, zstd",
+    "accept-language": "sv-SE,sv;q=0.9,en-US;q=0.8,en;q=0.7",
+    "if-none-match": "W/\"2-nOO9QiTIwXgNtWtBJezz8kv3SLc\""
+  }
+}
+[35m17:49:31 [SYSTEM][CLEANUP]           Checking for players older than 1773848971 (30 days ago)
+[35m17:49:31 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m17:49:31 [SYSTEM][CLEANUP]           No old players to remove
+[35m17:49:57 [SYSTEM][CLEANUP]           Checking for players older than 1773848997 (30 days ago)
+[35m17:49:57 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m17:49:57 [SYSTEM][CLEANUP]           No old players to remove
+[35m17:50:22 [SYSTEM][CLEANUP]           Checking for players older than 1773849022 (30 days ago)
+[35m17:50:22 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m17:50:22 [SYSTEM][CLEANUP]           No old players to remove
+[35m17:50:53 [SYSTEM][CLEANUP]           Checking for players older than 1773849053 (30 days ago)
+[35m17:50:53 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m17:50:53 [SYSTEM][CLEANUP]           No old players to remove
+[35m17:51:13 [SYSTEM][CLEANUP]           Checking for players older than 1773849073 (30 days ago)
+[35m17:51:13 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m17:51:13 [SYSTEM][CLEANUP]           No old players to remove
+[35m17:51:27 [SYSTEM][CLEANUP]           Checking for players older than 1773849087 (30 days ago)
+[35m17:51:27 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m17:51:27 [SYSTEM][CLEANUP]           No old players to remove
+[35m17:54:42 [SYSTEM][CLEANUP]           Checking for players older than 1773849282 (30 days ago)
+[35m17:54:42 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m17:54:42 [SYSTEM][CLEANUP]           No old players to remove
+[35m17:54:57 [SYSTEM][CLEANUP]           Checking for players older than 1773849297 (30 days ago)
+[35m17:54:57 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m17:54:57 [SYSTEM][CLEANUP]           No old players to remove
+[35m17:55:04 [SYSTEM][PING]              SOMEONE HAS PINGED THE SERVER
+[35m17:56:46 [SYSTEM][CLEANUP]           Checking for players older than 1773849406 (30 days ago)
+[35m17:56:47 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m17:56:47 [SYSTEM][CLEANUP]           No old players to remove
+[35m17:56:51 [SYSTEM][PING]              SOMEONE HAS PINGED THE SERVER
+[35m17:58:03 [SYSTEM][CLEANUP]           Checking for players older than 1773849483 (30 days ago)
+[35m17:58:03 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m17:58:03 [SYSTEM][CLEANUP]           No old players to remove
+[35m17:58:14 [SYSTEM][CLEANUP]           Checking for players older than 1773849494 (30 days ago)
+[35m17:58:14 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m17:58:14 [SYSTEM][CLEANUP]           No old players to remove
+[35m17:59:09 [SYSTEM][CLEANUP]           Checking for players older than 1773849549 (30 days ago)
+[35m17:59:09 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m17:59:09 [SYSTEM][CLEANUP]           No old players to remove
+[35m18:03:58 [SYSTEM][CLEANUP]           Checking for players older than 1773849838 (30 days ago)
+[35m18:03:58 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m18:03:58 [SYSTEM][CLEANUP]           No old players to remove
+[35m18:05:40 [SYSTEM][CLEANUP]           Checking for players older than 1773849940 (30 days ago)
+[35m18:05:40 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m18:05:40 [SYSTEM][CLEANUP]           No old players to remove
+[35m18:05:44 [SYSTEM][CLEANUP]           Checking for players older than 1773849944 (30 days ago)
+[35m18:05:44 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m18:05:44 [SYSTEM][CLEANUP]           No old players to remove
+[35m18:05:52 [SYSTEM][PING]              SOMEONE HAS PINGED THE SERVER
+[35m18:05:52 [SYSTEM][PING]              {
+  "ip": "::1",
+  "asn": null,
+  "method": "GET",
+  "path": "/ping",
+  "headers": {
+    "host": "localhost:3000",
+    "connection": "keep-alive",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36",
+    "sec-ch-ua": "\"Chromium\";v=\"146\", \"Not-A.Brand\";v=\"24\", \"Google Chrome\";v=\"146\"",
+    "sec-ch-ua-mobile": "?0",
+    "accept": "*/*",
+    "origin": "null",
+    "sec-fetch-site": "cross-site",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-dest": "empty",
+    "accept-encoding": "gzip, deflate, br, zstd",
+    "accept-language": "sv-SE,sv;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+}
+[35m18:07:26 [SYSTEM][CLEANUP]           Checking for players older than 1773850046 (30 days ago)
+[35m18:07:26 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m18:07:26 [SYSTEM][CLEANUP]           No old players to remove
+[35m18:09:19 [SYSTEM][CLEANUP]           Checking for players older than 1773850159 (30 days ago)
+[35m18:09:19 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m18:09:19 [SYSTEM][CLEANUP]           No old players to remove
+[35m18:09:22 [SYSTEM][PING]              SOMEONE HAS PINGED THE SERVER
+[35m18:09:22 [SYSTEM][PING]              {
+  "ip": "::1",
+  "asn": null,
+  "method": "GET",
+  "path": "/ping",
+  "headers": {
+    "host": "localhost:3000",
+    "connection": "keep-alive",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36",
+    "sec-ch-ua": "\"Chromium\";v=\"146\", \"Not-A.Brand\";v=\"24\", \"Google Chrome\";v=\"146\"",
+    "sec-ch-ua-mobile": "?0",
+    "accept": "*/*",
+    "origin": "null",
+    "sec-fetch-site": "cross-site",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-dest": "empty",
+    "accept-encoding": "gzip, deflate, br, zstd",
+    "accept-language": "sv-SE,sv;q=0.9,en-US;q=0.8,en;q=0.7",
+    "if-none-match": "W/\"2-nOO9QiTIwXgNtWtBJezz8kv3SLc\""
+  }
+}
+[36m18:09:26 [GAME]  [START]             player=212783   step=0, timestamp=1776442166
+[36m18:09:29 [GAME]  [UPDATE STEP]       player=212783   stepDB=1
+[35m18:09:31 [SYSTEM][PING]              SOMEONE HAS PINGED THE SERVER
+[35m18:09:31 [SYSTEM][PING]              {
+  "ip": "::1",
+  "asn": null,
+  "method": "GET",
+  "path": "/ping",
+  "headers": {
+    "host": "localhost:3000",
+    "connection": "keep-alive",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36",
+    "sec-ch-ua": "\"Chromium\";v=\"146\", \"Not-A.Brand\";v=\"24\", \"Google Chrome\";v=\"146\"",
+    "sec-ch-ua-mobile": "?0",
+    "accept": "*/*",
+    "origin": "null",
+    "sec-fetch-site": "cross-site",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-dest": "empty",
+    "accept-encoding": "gzip, deflate, br, zstd",
+    "accept-language": "sv-SE,sv;q=0.9,en-US;q=0.8,en;q=0.7",
+    "if-none-match": "W/\"2-nOO9QiTIwXgNtWtBJezz8kv3SLc\""
+  }
+}
+[35m18:18:15 [SYSTEM][CLEANUP]           Checking for players older than 1773850695 (30 days ago)
+[35m18:18:15 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m18:18:15 [SYSTEM][CLEANUP]           No old players to remove
+[32m18:18:29 [SYSTEM][NEW VISITOR]       TOTAL VISITORS: 2
+[32m18:18:29 [SYSTEM][NEW VISITOR]       Scroll
+[35m18:18:30 [SYSTEM][PING]              {
+  "ip": "::1",
+  "asn": null,
+  "method": "GET",
+  "path": "/ping",
+  "headers": {
+    "host": "localhost:3000",
+    "connection": "keep-alive",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
+    "sec-ch-ua": "\"Microsoft Edge\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+    "sec-ch-ua-mobile": "?0",
+    "accept": "*/*",
+    "origin": "null",
+    "sec-fetch-site": "cross-site",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-dest": "empty",
+    "accept-encoding": "gzip, deflate, br, zstd",
+    "accept-language": "sv,en;q=0.9,en-GB;q=0.8,en-US;q=0.7"
+  }
+}
+[32m18:19:03 [SYSTEM][NEW VISITOR]       TOTAL VISITORS: 3
+[32m18:19:03 [SYSTEM][NEW VISITOR]       Scroll
+[35m18:19:04 [SYSTEM][PING]              {
+  "ip": "::1",
+  "asn": null,
+  "method": "GET",
+  "path": "/ping",
+  "headers": {
+    "host": "localhost:3000",
+    "connection": "keep-alive",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
+    "sec-ch-ua": "\"Microsoft Edge\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+    "sec-ch-ua-mobile": "?0",
+    "accept": "*/*",
+    "origin": "null",
+    "sec-fetch-site": "cross-site",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-dest": "empty",
+    "accept-encoding": "gzip, deflate, br, zstd",
+    "accept-language": "sv,en;q=0.9,en-GB;q=0.8,en-US;q=0.7"
+  }
+}
+[32m18:19:41 [SYSTEM][NEW VISITOR]       TOTAL VISITORS: 4
+[32m18:19:41 [SYSTEM][NEW VISITOR]       Scroll
+[35m18:19:41 [SYSTEM][PING]              {
+  "ip": "::1",
+  "asn": null,
+  "method": "GET",
+  "path": "/ping",
+  "headers": {
+    "host": "localhost:3000",
+    "connection": "keep-alive",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
+    "sec-ch-ua": "\"Microsoft Edge\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+    "sec-ch-ua-mobile": "?0",
+    "accept": "*/*",
+    "origin": "null",
+    "sec-fetch-site": "cross-site",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-dest": "empty",
+    "accept-encoding": "gzip, deflate, br, zstd",
+    "accept-language": "sv,en;q=0.9,en-GB;q=0.8,en-US;q=0.7"
+  }
+}
+[35m18:19:45 [SYSTEM][PING]              {
+  "ip": "::1",
+  "asn": null,
+  "method": "GET",
+  "path": "/ping",
+  "headers": {
+    "host": "localhost:3000",
+    "connection": "keep-alive",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
+    "sec-ch-ua": "\"Microsoft Edge\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+    "sec-ch-ua-mobile": "?0",
+    "accept": "*/*",
+    "origin": "null",
+    "sec-fetch-site": "cross-site",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-dest": "empty",
+    "accept-encoding": "gzip, deflate, br, zstd",
+    "accept-language": "sv,en;q=0.9,en-GB;q=0.8,en-US;q=0.7",
+    "if-none-match": "W/\"2-nOO9QiTIwXgNtWtBJezz8kv3SLc\""
+  }
+}
+[35m18:19:54 [SYSTEM][PING]              {
+  "ip": "::1",
+  "asn": null,
+  "method": "GET",
+  "path": "/ping",
+  "headers": {
+    "host": "localhost:3000",
+    "connection": "keep-alive",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
+    "sec-ch-ua": "\"Microsoft Edge\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+    "sec-ch-ua-mobile": "?0",
+    "accept": "*/*",
+    "origin": "null",
+    "sec-fetch-site": "cross-site",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-dest": "empty",
+    "accept-encoding": "gzip, deflate, br, zstd",
+    "accept-language": "sv,en;q=0.9,en-GB;q=0.8,en-US;q=0.7",
+    "if-none-match": "W/\"2-nOO9QiTIwXgNtWtBJezz8kv3SLc\""
+  }
+}
+[32m18:20:05 [SYSTEM][NEW VISITOR]       TOTAL VISITORS: 5
+[32m18:20:05 [SYSTEM][NEW VISITOR]       Scroll
+[35m18:20:05 [SYSTEM][PING]              {
+  "ip": "::1",
+  "asn": null,
+  "method": "GET",
+  "path": "/ping",
+  "headers": {
+    "host": "localhost:3000",
+    "connection": "keep-alive",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
+    "sec-ch-ua": "\"Microsoft Edge\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+    "sec-ch-ua-mobile": "?0",
+    "accept": "*/*",
+    "origin": "null",
+    "sec-fetch-site": "cross-site",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-dest": "empty",
+    "accept-encoding": "gzip, deflate, br, zstd",
+    "accept-language": "sv,en;q=0.9,en-GB;q=0.8,en-US;q=0.7"
+  }
+}
+[35m18:20:08 [SYSTEM][PING]              {
+  "ip": "::1",
+  "asn": null,
+  "method": "GET",
+  "path": "/ping",
+  "headers": {
+    "host": "localhost:3000",
+    "connection": "keep-alive",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
+    "sec-ch-ua": "\"Microsoft Edge\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+    "sec-ch-ua-mobile": "?0",
+    "accept": "*/*",
+    "origin": "null",
+    "sec-fetch-site": "cross-site",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-dest": "empty",
+    "accept-encoding": "gzip, deflate, br, zstd",
+    "accept-language": "sv,en;q=0.9,en-GB;q=0.8,en-US;q=0.7",
+    "if-none-match": "W/\"2-nOO9QiTIwXgNtWtBJezz8kv3SLc\""
+  }
+}
+[35m18:23:15 [SYSTEM][CLEANUP]           Checking for players older than 1773850995 (30 days ago)
+[35m18:23:15 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m18:23:15 [SYSTEM][CLEANUP]           No old players to remove
+[32m18:23:24 [SYSTEM][NEW VISITOR]       [object Object]
+[35m18:24:04 [SYSTEM][CLEANUP]           Checking for players older than 1773851044 (30 days ago)
+[35m18:24:04 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m18:24:04 [SYSTEM][CLEANUP]           No old players to remove
+[32m18:24:07 [SYSTEM][NEW VISITOR]       {
+  "total_visitors": 7,
+  "action": "Enter the Quest",
+  "ip": "::1",
+  "asn": null,
+  "method": "POST",
+  "path": "/visit",
+  "headers": {
+    "host": "localhost:3000",
+    "connection": "keep-alive",
+    "content-length": "0",
+    "typeofaction": "Enter the Quest",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
+    "sec-ch-ua": "\"Microsoft Edge\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+    "sec-ch-ua-mobile": "?0",
+    "accept": "*/*",
+    "origin": "null",
+    "sec-fetch-site": "cross-site",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-dest": "empty",
+    "accept-encoding": "gzip, deflate, br, zstd",
+    "accept-language": "sv,en;q=0.9,en-GB;q=0.8,en-US;q=0.7"
+  }
+}
+[35m18:24:35 [SYSTEM][PING]              {
+  "ip": "::1",
+  "asn": null,
+  "method": "GET",
+  "path": "/ping",
+  "headers": {
+    "host": "localhost:3000",
+    "connection": "keep-alive",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
+    "sec-ch-ua": "\"Microsoft Edge\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+    "sec-ch-ua-mobile": "?0",
+    "accept": "*/*",
+    "origin": "null",
+    "sec-fetch-site": "cross-site",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-dest": "empty",
+    "accept-encoding": "gzip, deflate, br, zstd",
+    "accept-language": "sv,en;q=0.9,en-GB;q=0.8,en-US;q=0.7"
+  }
+}
+[32m18:24:59 [SYSTEM][NEW VISITOR]       {
+  "total_visitors": 8,
+  "action": "What is this",
+  "ip": "::1",
+  "asn": null,
+  "method": "POST",
+  "path": "/visit",
+  "headers": {
+    "host": "localhost:3000",
+    "connection": "keep-alive",
+    "content-length": "0",
+    "typeofaction": "What is this",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
+    "sec-ch-ua": "\"Microsoft Edge\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+    "sec-ch-ua-mobile": "?0",
+    "accept": "*/*",
+    "origin": "null",
+    "sec-fetch-site": "cross-site",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-dest": "empty",
+    "accept-encoding": "gzip, deflate, br, zstd",
+    "accept-language": "sv,en;q=0.9,en-GB;q=0.8,en-US;q=0.7"
+  }
+}
+[35m18:29:02 [SYSTEM][PING]              {
+  "ip": "::1",
+  "asn": null,
+  "method": "GET",
+  "path": "/ping",
+  "headers": {
+    "host": "localhost:3000",
+    "connection": "keep-alive",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36",
+    "sec-ch-ua": "\"Chromium\";v=\"146\", \"Not-A.Brand\";v=\"24\", \"Google Chrome\";v=\"146\"",
+    "sec-ch-ua-mobile": "?0",
+    "accept": "*/*",
+    "origin": "null",
+    "sec-fetch-site": "cross-site",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-dest": "empty",
+    "accept-encoding": "gzip, deflate, br, zstd",
+    "accept-language": "sv-SE,sv;q=0.9,en-US;q=0.8,en;q=0.7",
+    "if-none-match": "W/\"2-nOO9QiTIwXgNtWtBJezz8kv3SLc\""
+  }
+}
+[35m18:29:06 [SYSTEM][CLEANUP]           Checking for players older than 1773851346 (30 days ago)
+[35m18:29:06 [SYSTEM][STARTUP]           Backend running on http://localhost:3000
+[35m18:29:06 [SYSTEM][CLEANUP]           No old players to remove
+[35m18:29:10 [SYSTEM][PING]              {"ip":"::1","asn":null,"method":"GET","path":"/ping","headers":{"host":"localhost:3000","connection":"keep-alive","sec-ch-ua-platform":"\"Windows\"","user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36","sec-ch-ua":"\"Chromium\";v=\"146\", \"Not-A.Brand\";v=\"24\", \"Google Chrome\";v=\"146\"","sec-ch-ua-mobile":"?0","accept":"*/*","origin":"null","sec-fetch-site":"cross-site","sec-fetch-mode":"cors","sec-fetch-dest":"empty","accept-encoding":"gzip, deflate, br, zstd","accept-language":"sv-SE,sv;q=0.9,en-US;q=0.8,en;q=0.7","if-none-match":"W/\"2-nOO9QiTIwXgNtWtBJezz8kv3SLc\""}}

@@ -107,9 +107,9 @@ src="https://www.facebook.com/tr?id=1515100710211675&ev=PageView&noscript=1"
 <div id="welcome_Screen" class="screen active">
   <h1>The Mysteries of Budapest</h1>
   <p>Explore Budapest and uncover the secrets hidden within its history!</p>
-  <button onclick="countVisit(); go('mysteries_Screen');">Enter the Quest</button>
+  <button onclick="countVisit('Enter the Quest'); go('mysteries_Screen');">Enter the Quest</button>
   
-  <button onclick="countVisit(); showMessage(`Embark on a thrilling adventure inspired by National Treasure with Nicholas Cage and The Da Vinci Code with Tom Hanks.<p></p> Solve riddles, follow clues, explore Hungarian history, and uncover secrets that only the cleverest can reveal.<p></p> Rewards await at the end.`);">What is this?</button>
+  <button onclick="countVisit('What is this'); showMessage(`Embark on a thrilling adventure inspired by National Treasure with Nicholas Cage and The Da Vinci Code with Tom Hanks.<p></p> Solve riddles, follow clues, explore Hungarian history, and uncover secrets that only the cleverest can reveal.<p></p> Rewards await at the end.`);">What is this?</button>
 
   <div class="falling-container" id="falling-container"></div>
 
@@ -650,16 +650,19 @@ function go(id){
 }
 
 
-function countVisit() {
+function countVisit(typeOfAction) {
   
   if (!localStorage.getItem("visited")) {
     localStorage.setItem("visited", "true");
     fetch("http://localhost:3000/visit", {
-      method: "POST"
+      method: "POST",
+      headers: {
+        "typeOfAction": typeOfAction
+      }
     });
   }
 }
-window.addEventListener("scroll", countVisit);
+window.addEventListener("scroll", countVisit("Scroll"));
 
 async function checkServerAlive() {
   try {

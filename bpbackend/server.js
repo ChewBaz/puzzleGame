@@ -1,12 +1,14 @@
 //#region BACKBONE JS
-const express = require("express");
-const cors = require("cors");
-const rateLimit = require("express-rate-limit");
-const { ERROR } = require("sqlite3");
+import express from "express";
+import cors from "cors";
+import maxmind from "maxmind";
+import rateLimit from "express-rate-limit";
+import sqlite3 from "sqlite3";
+import winston from "winston";
+import path from "path";
+
 const app = express();
 const PORT = 3000;
-const winston = require('winston');
-const path = require('path');
 
 app.use(cors());
 app.use(express.json());
@@ -21,8 +23,8 @@ app.use(limiter);
 
 //#endregion BACKBONE JS
 //#region DB INIT JS
-const sqlite3 = require("sqlite3").verbose();
-const db = new sqlite3.Database("./players.db");
+const sqlite = sqlite3.verbose();
+const db = new sqlite.Database("./players.db");
 
 db.run(`
   CREATE TABLE IF NOT EXISTS players (
@@ -51,7 +53,7 @@ db.run(`
 
 
 // Create a daily rotating log file using winston-daily-rotate-file
-const DailyRotateFile = require('winston-daily-rotate-file');
+import DailyRotateFile from "winston-daily-rotate-file";
 
 //write consol log to logfile
 const transport = new DailyRotateFile({
@@ -124,13 +126,27 @@ function log(sysOrGame, type, paint, playerNr, message, ...args) {
       //console.log(color + `${time} ${tagMain}${tagSub}${player}` + message, ...args, colors.reset);
       logger.info(color + `${time} ${tagMain}${tagSub}${player}` + message, ...args, colors.reset); //write to logfile
   }
-  
 
 }
 
+ 
+const asnLookup = await maxmind.open("./GeoLite2-ASN.mmdb");
 
 app.get("/ping", (req, res) => {
-  log("SYSTEM", "PING", "magenta", 0, "SOMEONE HAS PINGED THE SERVER");
+
+  const asnresult = asnLookup.get(req.headers['cf-connecting-ip'] || req.ip);
+
+  const info = {
+    ip: req.headers['cf-connecting-ip'] || req.ip,
+    country: req.headers['cf-ipcountry'],
+    asn: asnresult,
+    referer: req.headers['referer'],
+    method: req.method,
+    path: req.path,
+    headers: req.headers
+  };
+
+  log("SYSTEM", "PING", "magenta", 0, JSON.stringify(info, null)); //add extra parameter 2 to format nicely
   res.sendStatus(200);
 });
 
@@ -154,7 +170,20 @@ app.post("/visit", (req, res) => {
         return;
       }
 
-      log("SYSTEM", "NEW VISITOR", "green", 0, `TOTAL VISITORS: ${row.visitors}`);
+      const asnresult = asnLookup.get(req.headers['cf-connecting-ip'] || req.ip);
+
+      const info = {
+        total_visitors: row.visitors,
+        action: req.headers["typeofaction"],
+        ip: req.headers['cf-connecting-ip'] || req.ip,
+        country: req.headers['cf-ipcountry'],
+        asn: asnresult,
+        referer: req.headers['referer'],
+        method: req.method,
+        path: req.path,
+        headers: req.headers
+      };
+      log("SYSTEM", "NEW VISITOR", "green", 0, JSON.stringify(info, null)); //add extra parameter 2 to format nicely
     });
 
       res.sendStatus(200);

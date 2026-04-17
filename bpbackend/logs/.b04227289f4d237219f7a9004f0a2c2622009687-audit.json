@@ -24,6 +24,11 @@
             "date": 1775812502325,
             "name": "logs\\backend-2026-04-10.log",
             "hash": "1f18eaa6091d389f34e8fd4bba5c871a5d5b4a75f2b8325567815f1b4e29369f"
+        },
+        {
+            "date": 1776439194079,
+            "name": "logs\\backend-2026-04-17.log",
+            "hash": "e0b510267523b0788caf4fafe534f5500a96784bc867c7eec377af8f876f859a"
         }
     ],
     "hashType": "sha256"
