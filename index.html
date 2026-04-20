@@ -107,16 +107,16 @@ src="https://www.facebook.com/tr?id=1515100710211675&ev=PageView&noscript=1"
 <div id="welcome_Screen" class="screen active">
   <h1>The Mysteries of Budapest</h1>
   <p>Explore Budapest and uncover the secrets hidden within its history!</p>
-  <button onclick="countVisit('Enter the Quest'); go('mysteries_Screen');">Enter the Quest</button>
+  <!--<button onclick="countVisit('Enter the Quest'); go('mysteries_Screen');">Enter the Quest</button> -->
   
-  <button onclick="countVisit('What is this'); showMessage(`Embark on a thrilling adventure inspired by National Treasure with Nicholas Cage and The Da Vinci Code with Tom Hanks.<p></p> Solve riddles, follow clues, explore Hungarian history, and uncover secrets that only the cleverest can reveal.<p></p> Rewards await at the end.`);">What is this?</button>
+  <button onclick="countVisit('What is this'); showMessage(`Embark on a thrilling adventure inspired by National Treasure with Nicholas Cage and The Da Vinci Code with Tom Hanks.<p></p> Solve riddles, follow clues, explore Hungarian history, and uncover secrets that only the cleverest can reveal.<p></p> Rewards await at the end. <p></p> You can buy your secret code from our representative at Heroes Square for 2000 HUF / 5 EUR.`);">What is this?</button>
 
   <div class="falling-container" id="falling-container"></div>
 
   <div>
-    <p>Resume with Secret Code:</p>
+    <p>Input your secret code</p>
     <input id="resume-code" placeholder="Enter your code">
-    <button onclick="resumePuzzle()">Resume</button>
+    <button onclick="resumePuzzle()">Start</button>
   </div>
   <div class="contact-icon" onclick="showMessage('Contact us at: contact@mysteriesofbudapest.com')">
     <img src="https://cdn.mysteriesofbudapest.com/email.png" alt="Contact">
