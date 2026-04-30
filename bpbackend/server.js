@@ -8,9 +8,9 @@ import winston from "winston";
 import path from "path";
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT;
 
-app.use(cors());
+app.use(cors({origin: "https://mysteriesofbudapest.com"}));
 app.use(express.json());
 
 //Protection against server getting overloaded by to many requests 
@@ -24,7 +24,7 @@ app.use(limiter);
 //#endregion BACKBONE JS
 //#region DB INIT JS
 const sqlite = sqlite3.verbose();
-const db = new sqlite.Database("./players.db");
+const db = new sqlite.Database("/data/players.db");
 
 db.run(`
   CREATE TABLE IF NOT EXISTS players (
@@ -57,7 +57,7 @@ import DailyRotateFile from "winston-daily-rotate-file";
 
 //write consol log to logfile
 const transport = new DailyRotateFile({
-  filename: 'logs/backend-%DATE%.log',
+  filename: '/data/backend-%DATE%.log',
   datePattern: 'YYYY-MM-DD',
   zippedArchive: false,
   maxFiles: '365d', // keep 14 days
