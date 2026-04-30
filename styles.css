@@ -524,6 +524,7 @@ input:focus {
 
 #puzzle-text, #GPS {
   font-family: 'arial';
+  font-size: 25px;
 }
 
 .centered-container {

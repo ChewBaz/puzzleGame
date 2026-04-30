@@ -137,7 +137,7 @@ src="https://www.facebook.com/tr?id=1515100710211675&ev=PageView&noscript=1"
     title: 'Heroes’ Square',
     description: 'Explore the statues, monuments, and secrets of Heroes’ Square, and put your wits to the test in a puzzle-filled adventure through history.',
     difficulty: '3/5',
-    time: '60 min',
+    time: '90 min',
     access: 'Yes',
     img: 'https://cdn.mysteriesofbudapest.com/heroes-square-card.jpg'
   })">
@@ -245,7 +245,8 @@ src="https://www.facebook.com/tr?id=1515100710211675&ev=PageView&noscript=1"
   <p>You know where to go next.</p>
 
   
-  <p id="GPS">📍 47°30'52.3"N 19°04'40.0"E</p>
+  <p id="GPS">47°30'52.3"N 19°04'40.0"E</p>
+  <p>Continue only if you are there...</p>
   <button onclick="HSP_honfoglalas_Screen_Continue()">Continue</button>
   <button onclick="go('HSP_xyzPuzzle_Screen')">Go back</button>
 </div>
@@ -262,6 +263,7 @@ src="https://www.facebook.com/tr?id=1515100710211675&ev=PageView&noscript=1"
      Turn toward the trees beyond the square.
      Now War shall be no more.</p>
   <p>Only then are you where you must be.</p>
+  <p>Continue only if you are there...</p>
   <button onclick="HSP_findStone_Screen_Continue()">Continue</button>
   <button onclick="HSP_findStone_Screen_showHint()">Show Hint</button>
   <button onclick="go('HSP_honfoglalas_Screen')">Go back</button>
@@ -294,6 +296,8 @@ src="https://www.facebook.com/tr?id=1515100710211675&ev=PageView&noscript=1"
   <p>Beyond the crossing,
      continue until you are greeted by 
      The Raven. </p>
+  <p>Continue only if you have found him...</p>
+     
   <div class="image-container">
     <img src="https://cdn.mysteriesofbudapest.com/themap.png" alt="themap">
   </div>
@@ -308,7 +312,7 @@ src="https://www.facebook.com/tr?id=1515100710211675&ev=PageView&noscript=1"
   <p></p>
   <p>You stand before me, I am frozen in stone, my reign eternal.
      See how my hand rests upon power — yet power will not reveal the way.
-     Cast your gaze downward, where a building of my reign lies quiet in stone.</p>
+     Cast your gaze downward, where a building of my reign lies quiet in bronze.</p>
   <p></p>   
   <p>Notice well, and speak what building you see.</p>
   <input id="HSP_matthiasGreet_Screen_Input" placeholder="Enter your answer here">
@@ -372,12 +376,10 @@ src="https://www.facebook.com/tr?id=1515100710211675&ev=PageView&noscript=1"
   <p></p>
   <p>I am Stephen I, the first king of Hungary. In the year 1000, I was crowned to unite the Magyar tribes under one Christian kingdom. I worked tirelessly to organize the state, establish churches and bishoprics, and introduce laws to guide my people. Through diplomacy and faith, I strengthened Hungary’s ties with Europe and sought to secure a lasting legacy for my descendants.</p> 
   <p></p> 
-  <details>
-    <summary>View more</summary>
-    <p>I have even heard from other travelers that they named the biggest church here in Budapest after me! What an honour! They even display my 1000 year old mummified right hand in there! </p>
-    <p></p>
-    <p>Ah, I see that Matthias sent you. There is no way for us to talk to each other since we are made of stone and he is too far away from me, so I am happy that you are here! But I wonder what he could want from me? Ah yes, of course, he wants me to guide you further. But...first..I am dying to know which country you come from, Budapest has evolved into such an international city!</p>
-  </details>
+  <p>I have even heard from other travelers that they named the biggest church here in Budapest after me! What an honour! They even display my 1000 year old mummified right hand in there! </p>
+  <p></p>
+  <p>Ah, I see that Matthias sent you. There is no way for us to talk to each other since we are made of stone and he is too far away from me, so I am happy that you are here! But I wonder what he could want from me? Ah yes, of course, he wants me to guide you further. But...first..I am dying to know which country you come from, Budapest has evolved into such an international city!</p>
+
   <div class="image-container">
     <img src="https://cdn.mysteriesofbudapest.com/szent-istvan.jpg" alt="szentistvan">
   </div>
@@ -454,11 +456,11 @@ src="https://www.facebook.com/tr?id=1515100710211675&ev=PageView&noscript=1"
 <!-- HSP COPPER PICTURES RIDDLE SCREEN -->
 <div id="HSP_copperPictureRiddle_Screen" class="screen">
   <h2>Historical events</h2>
-  <p>Saving a Hungarian girl from a Cuman abductor: 7<br>
-     Leading a Crusade to the Holy land: 4<br>
+  <p>Saving a Hungarian girl from a Cuman abductor: <br>7<br>
+     Leading a Crusade to the Holy land: <br>4<br>
      p<br>
-     Hajdú soldiers defeat the Habsburg imperial forces: 12<br>
-     The Siege of Belgrade (1456): 9</p>
+     Hajdú soldiers defeat the Habsburg imperial forces: <br>12<br>
+     The Siege of Belgrade (1456): <br>6</p>
   <input id="HSP_copperPictureRiddle_Screen_Input" placeholder="Enter answer">
   <button onclick="HSP_copperPictureRiddle_Screen_submitAnswer()">Continue</button>
   <button onclick="HSP_copperPictureRiddle_Screen_showHint()">Show Hint</button>
@@ -468,7 +470,7 @@ src="https://www.facebook.com/tr?id=1515100710211675&ev=PageView&noscript=1"
 <!-- HSP COPPER PICTURES RIDDLE HINT SCREEN-->
 <div id="HSP_copperPictureRiddle_hintScreen" class="screen">
   <h2>Hint</h2>
-  <p>A picture tells more than a thousand words.</p>
+  <p>A picture tells more than a thousand words. The answer is once again hidden in the names of the heroes.</p>
   <button onclick="go('HSP_copperPictureRiddle_Screen')">Close</button>
 </div>
 
